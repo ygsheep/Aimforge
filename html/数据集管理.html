@@ -1,0 +1,519 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style="width: 1280px; height: 1024px; overflow: hidden; position: relative;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            background-color: #131312;
+            color: #e5e2df;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D3B39;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #55433d;
+        }
+        .bento-card {
+            border: 1px solid #3D3B39;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+        .bento-card:hover {
+            background-color: #30302E;
+            border-color: #a38c85;
+        }
+        
+        /* Sidebar transition styles */
+        #sidebar {
+            width: 260px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #sidebar .nav-label, 
+        #sidebar .logo-text,
+        #sidebar .version-text,
+        #sidebar .section-title {
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .sidebar-collapsed {
+            width: 64px !important;
+        }
+        .sidebar-collapsed .nav-label,
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .version-text,
+        .sidebar-collapsed .section-title {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        #main-content, #top-header, #footer {
+            left: 260px;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .main-expanded {
+            left: 64px !important;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-surface-muted": "#A39E9A", "surface-container-lowest": "#0e0e0d", "on-surface-variant": "#dbc1b9", "error-container": "#93000a", "surface-tint": "#ffb59e", "surface-container-low": "#1c1c1a", "on-tertiary-fixed-variant": "#005144", "on-secondary-fixed": "#0d1c2e", "tertiary-fixed": "#80f7dc", "annotation-person": "#4A90D9", "on-error-container": "#ffdad6", "annotation-radar": "#4CAF50", "on-primary-fixed-variant": "#7a2f15", "surface-tertiary": "#363432", tertiary: "#61dac1", primary: "#ffb59e", "surface-dim": "#131312", "on-error": "#690005", "surface-variant": "#353533", secondary: "#b9c7df", "surface-container-highest": "#353533", border: "#3D3B39", "outline-variant": "#55433d", "on-tertiary": "#00382e", "inverse-on-surface": "#31302e", "secondary-fixed": "#d5e3fc", background: "#131312", "surface-container-high": "#2a2a28", "on-primary-container": "#541400", "on-secondary-container": "#abb9d1", "on-primary-fixed": "#390b00", "surface-bright": "#393937", "on-primary": "#5c1902", "annotation-item": "#FFC107", "primary-fixed": "#ffdbd0", "primary-container": "#d97757", "on-tertiary-fixed": "#00201a", "on-secondary-fixed-variant": "#3a485b", "tertiary-fixed-dim": "#61dac1", "secondary-fixed-dim": "#b9c7df", surface: "#131312", "primary-fixed-dim": "#ffb59e", "inverse-primary": "#99462a", "on-background": "#e5e2df", "annotation-enemy": "#E53935", "tertiary-container": "#16a48d", "surface-container": "#20201e", error: "#ffb4ab", "surface-secondary": "#30302E", "secondary-container": "#3c4a5e", "on-tertiary-container": "#003129", outline: "#a38c85", "on-surface": "#e5e2df", "on-secondary": "#233144", "inverse-surface": "#e5e2df"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {xs: "4px", xl: "32px", "panel-width": "280px", unit: "4px", sm: "8px", gutter: "12px", md: "16px", lg: "24px"}, fontFamily: {"headline-xl": ["Hanken Grotesk"], "label-caps": ["Inter"], "headline-lg": ["Hanken Grotesk"], mono: ["JetBrains Mono"], "body-sm": ["Inter"], "body-xs": ["Inter"], "body-md": ["Inter"], "headline-md": ["Hanken Grotesk"], headline: ["Hanken Grotesk"], display: ["Hanken Grotesk"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"headline-xl": ["24px", {lineHeight: "32px", fontWeight: "600"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700"}], "headline-lg": ["20px", {lineHeight: "28px", fontWeight: "600"}], mono: ["13px", {lineHeight: "20px", fontWeight: "400"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "body-xs": ["12px", {lineHeight: "18px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}], "headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}]}}}};</script>
+<style>
+        body {
+            background-color: #131312;
+            color: #e5e2df;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D3B39;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #55433d;
+        }
+        .bento-card {
+            border: 1px solid #3D3B39;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+        .bento-card:hover {
+            background-color: #30302E;
+            border-color: #a38c85;
+        }
+        
+        /* Sidebar transition styles */
+        #sidebar {
+            width: 260px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #sidebar .nav-label, 
+        #sidebar .logo-text,
+        #sidebar .version-text,
+        #sidebar .section-title {
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .sidebar-collapsed {
+            width: 64px !important;
+        }
+        .sidebar-collapsed .nav-label,
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .version-text,
+        .sidebar-collapsed .section-title {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        #main-content, #top-header, #footer {
+            left: 260px;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .main-expanded {
+            left: 64px !important;
+        }
+    </style></head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 bg-surface-container-low border-r border-border overflow-hidden sidebar-collapsed" id="sidebar">
+<div class="p-md flex items-center justify-between gap-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary-container rounded flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">target</span>
+</div>
+<div class="logo-text-wrapper overflow-hidden">
+<div class="logo-text text-headline-md font-headline-md font-bold text-primary tracking-tight">AimForge</div>
+<div class="version-text text-label-caps font-label-caps text-on-surface-muted">v2.4.0-pro</div>
+</div>
+</div>
+<button class="p-1 hover:bg-surface-tertiary rounded transition-colors text-on-surface-muted hover:text-primary z-50" id="sidebar-toggle">
+<span class="material-symbols-outlined" id="toggle-icon">chevron_right</span>
+</button>
+</div>
+<nav class="flex-1 mt-md">
+<div class="section-title px-md mb-sm text-label-caps font-label-caps text-on-surface-muted truncate">主要功能</div>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="brush">brush</span>
+<span class="nav-label font-body-sm text-body-sm">标注</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="account_tree">account_tree</span>
+<span class="nav-label font-body-sm text-body-sm">模型</span>
+</a>
+<div class="flex items-center gap-md px-[20px] py-sm text-primary border-l-2 border-primary bg-surface-tertiary">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="photo_library" style="font-variation-settings: 'FILL' 1;">photo_library</span>
+<span class="nav-label font-body-sm text-body-sm">数据集</span>
+</div>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="model_training">model_training</span>
+<span class="nav-label font-body-sm text-body-sm">训练</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="biotech">biotech</span>
+<span class="nav-label font-body-sm text-body-sm">测试</span>
+</a>
+</nav>
+<div class="mt-auto p-md border-t border-border">
+<div class="mt-md space-y-xs">
+<a class="flex items-center gap-md px-[4px] py-xs text-on-surface-muted hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="settings">settings</span>
+<span class="nav-label font-body-sm text-body-sm">设置</span>
+</a>
+<a class="flex items-center gap-md px-[4px] py-xs text-on-surface-muted hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="help">help</span>
+<span class="nav-label font-body-sm text-body-sm">关于</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-10 z-30 bg-surface-container-high border-b border-border flex items-center justify-between px-md main-expanded left-0" id="top-header">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-primary text-[20px]">database</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">数据集管理</span>
+<span class="mx-2 text-on-surface-muted">/</span>
+<span class="text-body-sm font-medium text-on-surface-variant">CS:GO 竞赛数据集 v2</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-muted text-[18px]">search</span>
+<input class="bg-surface-tertiary border border-border rounded text-body-xs px-8 py-1 focus:border-primary focus:ring-0 outline-none w-64" placeholder="搜索样本或标签..." type="text">
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative pt-10 pb-8 px-md min-h-screen main-expanded left-0" id="main-content">
+<div class="max-w-[1400px] mx-auto py-lg grid grid-cols-12 gap-md items-start">
+<!-- Left Column: Label Management -->
+<section class="col-span-12 lg:col-span-3 space-y-md">
+<div class="bento-card bg-surface-container p-md rounded-xl mb-md" style="transform: translateY(0px);">
+<h2 class="text-label-caps font-label-caps text-on-surface-muted mb-sm">数据集选择</h2>
+<div class="flex flex-col gap-sm">
+<div class="relative">
+<select class="w-full bg-surface-tertiary border border-border rounded-lg px-3 py-2 text-body-sm appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none cursor-pointer">
+<option>CS:GO 竞赛数据集 v2</option>
+<option>Valorant 战术包 v1</option>
+<option>Apex Legends 训练集</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-muted">expand_more</span>
+</div>
+<button class="w-full py-sm border border-dashed border-outline text-on-surface-variant hover:text-primary hover:border-primary transition-all rounded-lg flex items-center justify-center gap-xs text-body-sm">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="">新建数据集</span>
+</button>
+</div>
+</div>
+<div class="bento-card bg-surface-container p-md rounded-xl" style="transform: translateY(0px);">
+<div class="flex items-center justify-between mb-md">
+<h2 class="text-headline-md font-headline-md">标签管理</h2>
+<button class="w-8 h-8 rounded bg-surface-tertiary border border-border flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="space-y-sm">
+<!-- Label Item -->
+<div class="group flex items-center justify-between p-sm bg-surface-container-low border border-border rounded-lg hover:border-outline transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-sm bg-annotation-person shadow-[0_0_8px_rgba(74,144,217,0.4)]"></div>
+<span class="font-body-sm text-body-sm">Person</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="text-label-caps font-mono text-[10px] bg-surface-tertiary px-1 rounded text-on-surface-muted">NUM1</span>
+<span class="text-label-caps font-label-caps text-on-surface-muted">1,240</span>
+</div>
+</div>
+<div class="group flex items-center justify-between p-sm bg-surface-container-low border border-border rounded-lg hover:border-outline transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-sm bg-annotation-radar shadow-[0_0_8px_rgba(76,175,80,0.4)]"></div>
+<span class="font-body-sm text-body-sm">Radar</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="text-label-caps font-mono text-[10px] bg-surface-tertiary px-1 rounded text-on-surface-muted">NUM2</span>
+<span class="text-label-caps font-label-caps text-on-surface-muted">852</span>
+</div>
+</div>
+<div class="group flex items-center justify-between p-sm bg-surface-container-low border border-border rounded-lg border-primary bg-surface-tertiary">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-sm bg-annotation-enemy shadow-[0_0_8px_rgba(229,57,53,0.4)]"></div>
+<span class="font-body-sm text-body-sm">Enemy</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="text-label-caps font-mono text-[10px] bg-primary text-on-primary-container px-1 rounded">NUM3</span>
+<span class="text-label-caps font-label-caps text-on-surface">3,412</span>
+</div>
+</div>
+<div class="group flex items-center justify-between p-sm bg-surface-container-low border border-border rounded-lg hover:border-outline transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-sm bg-annotation-item shadow-[0_0_8px_rgba(255,193,7,0.4)]"></div>
+<span class="font-body-sm text-body-sm">Item</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="text-label-caps font-mono text-[10px] bg-surface-tertiary px-1 rounded text-on-surface-muted">NUM4</span>
+<span class="text-label-caps font-label-caps text-on-surface-muted">618</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bento-card bg-surface-container p-md rounded-xl" style="transform: translateY(0px);">
+<h2 class="text-headline-md font-headline-md mb-md">导出配置</h2>
+<div class="space-y-md">
+<div>
+<label class="text-label-caps font-label-caps text-on-surface-muted block mb-xs">导出格式</label>
+<div class="grid grid-cols-2 gap-xs">
+<button class="py-sm border border-primary text-primary rounded bg-surface-tertiary text-body-xs font-bold">YOLO v8</button>
+<button class="py-sm border border-border text-on-surface-muted rounded hover:bg-surface-tertiary text-body-xs">COCO JSON</button>
+</div>
+</div>
+<div>
+<label class="text-label-caps font-label-caps text-on-surface-muted block mb-xs">数据集划分</label>
+<div class="space-y-sm">
+<div class="flex items-center justify-between text-body-xs">
+<span class="">训练集 (Train)</span>
+<span class="font-mono text-primary">80%</span>
+</div>
+<div class="h-1 bg-surface-tertiary rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 80%"></div>
+<div class="h-full bg-tertiary" style="width: 15%"></div>
+<div class="h-full bg-secondary" style="width: 5%"></div>
+</div>
+<div class="flex justify-between text-body-xs text-on-surface-muted">
+<span class="">验证: 15%</span>
+<span class="">测试: 5%</span>
+</div>
+</div>
+</div>
+<button class="w-full py-md bg-tertiary-container text-on-tertiary-container font-headline-md rounded-lg flex items-center justify-center gap-xs hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">file_download</span>
+<span class="">开始导出</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Center/Right Column: Statistics & Preview -->
+<section class="col-span-12 lg:col-span-9 space-y-md">
+<!-- Data Stats Bento Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="bento-card bg-surface-container p-md rounded-xl">
+<div class="text-on-surface-muted text-label-caps font-label-caps mb-xs">总帧数</div>
+<div class="text-headline-xl font-headline-xl text-primary">12,840</div>
+<div class="mt-xs text-body-xs text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="">+12% vs 昨天</span>
+</div>
+</div>
+<div class="bento-card bg-surface-container p-md rounded-xl">
+<div class="text-on-surface-muted text-label-caps font-label-caps mb-xs">已标注</div>
+<div class="text-headline-xl font-headline-xl text-on-surface">9,204</div>
+<div class="w-full bg-surface-tertiary h-1.5 mt-md rounded-full">
+<div class="bg-primary h-full rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<div class="bento-card bg-surface-container p-md rounded-xl">
+<div class="text-on-surface-muted text-label-caps font-label-caps mb-xs">待验证</div>
+<div class="text-headline-xl font-headline-xl text-annotation-item">1,402</div>
+<div class="mt-xs text-body-xs text-on-surface-muted">需人工复核</div>
+</div>
+<div class="bento-card bg-surface-container p-md rounded-xl">
+<div class="text-on-surface-muted text-label-caps font-label-caps mb-xs">GPU 负载</div>
+<div class="text-headline-xl font-headline-xl text-tertiary">42%</div>
+<div class="mt-xs text-body-xs text-on-surface-muted">RTX 4090 x2</div>
+</div>
+</div>
+<!-- Samples Preview Grid -->
+<div class="bento-card bg-surface-container rounded-xl overflow-hidden">
+<div class="px-md py-sm border-b border-border bg-surface-container-high flex items-center justify-between">
+<h2 class="text-headline-md font-headline-md">样本预览</h2>
+<div class="flex items-center gap-md">
+<div class="flex border border-border rounded overflow-hidden">
+<button class="p-1.5 bg-surface-tertiary text-primary"><span class="material-symbols-outlined text-[20px]">grid_view</span></button>
+<button class="p-1.5 text-on-surface-muted hover:bg-surface-tertiary transition-colors border-l border-border"><span class="material-symbols-outlined text-[20px]">list</span></button>
+</div>
+<span class="text-body-xs text-on-surface-muted">显示 16 / 9,204</span>
+</div>
+</div>
+<div class="p-md grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-md">
+<!-- Sample Card Template -->
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden cursor-crosshair">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+<!-- SVG Bounding Boxes Overlay -->
+<div class="absolute inset-0 pointer-events-none p-4">
+<div class="border-2 border-annotation-enemy bg-annotation-enemy/10 w-24 h-32 absolute top-10 left-12">
+<span class="absolute top-0 left-0 -translate-y-full bg-annotation-enemy text-[8px] font-mono px-1 text-white">Enemy 0.98</span>
+</div>
+<div class="border-2 border-annotation-person bg-annotation-person/10 w-16 h-24 absolute bottom-8 right-16">
+<span class="absolute top-0 left-0 -translate-y-full bg-annotation-person text-[8px] font-mono px-1 text-white">Person 0.94</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center">
+<span class="text-[10px] font-mono">FRAME_01284.JPG</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">open_in_full</span>
+</div>
+</div>
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden cursor-crosshair">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+<div class="absolute inset-0 pointer-events-none p-4">
+<div class="border-2 border-annotation-enemy bg-annotation-enemy/10 w-20 h-28 absolute top-8 right-24">
+<span class="absolute top-0 left-0 -translate-y-full bg-annotation-enemy text-[8px] font-mono px-1 text-white">Enemy 0.99</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center">
+<span class="text-[10px] font-mono">FRAME_01285.JPG</span>
+<span class="material-symbols-outlined text-[16px]">open_in_full</span>
+</div>
+</div>
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden cursor-crosshair">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+<div class="absolute inset-0 pointer-events-none p-4">
+<div class="border-2 border-annotation-radar bg-annotation-radar/10 w-32 h-20 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<span class="absolute top-0 left-0 -translate-y-full bg-annotation-radar text-[8px] font-mono px-1 text-white">Radar 0.87</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center">
+<span class="text-[10px] font-mono">FRAME_01286.JPG</span>
+<span class="material-symbols-outlined text-[16px]">open_in_full</span>
+</div>
+</div>
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden cursor-crosshair">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+<div class="absolute inset-0 pointer-events-none p-4">
+<div class="border-2 border-annotation-item bg-annotation-item/10 w-12 h-12 absolute bottom-12 right-12">
+<span class="absolute top-0 left-0 -translate-y-full bg-annotation-item text-[8px] font-mono px-1 text-white">Item 0.95</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center">
+<span class="text-[10px] font-mono">FRAME_01287.JPG</span>
+<span class="material-symbols-outlined text-[16px]">open_in_full</span>
+</div>
+</div>
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-on-surface-muted text-body-xs font-mono">LOADING...</span>
+</div>
+</div>
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+</div>
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+</div>
+<div class="group relative aspect-video bg-surface-container-low border border-border rounded overflow-hidden">
+<img alt="Sample Frame" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi61_KXZuxmZyRnNFH2ijw5_QgQd81hhDFPr8baBpNGu9h4gQPs_JKUvwYIgSiuyXr-xmCAt9nxSNMHGRXgJgz57t8tehZoXZa6S2_pXik9C_PlT8Ip-TH-J8JJIv2D9P_PMeHRieV7Q59_n8VXPOc0aaPlL89yyCPQXWor8NvV5iJEl7Cdw_kTt891iCsYVEuPf2AzR8QIE5H-a3IkAeT3oFO7WkbkL0gH0FYcoCYYRwiQ2pj9a3tbgoe5amJxtEx0U3cED1hZN8m">
+</div>
+</div>
+</div>
+<!-- Distribution Chart Mockup -->
+<div class="bento-card bg-surface-container p-md rounded-xl">
+<h2 class="text-headline-md font-headline-md mb-md">数据分布 (按类别)</h2>
+<div class="h-40 flex items-end justify-between gap-md px-lg">
+<div class="flex flex-col items-center gap-xs flex-1">
+<div class="w-full bg-annotation-person rounded-t opacity-80 hover:opacity-100 transition-opacity" style="height: 40%"></div>
+<span class="text-[10px] text-on-surface-muted">Person</span>
+</div>
+<div class="flex flex-col items-center gap-xs flex-1">
+<div class="w-full bg-annotation-radar rounded-t opacity-80 hover:opacity-100 transition-opacity" style="height: 25%"></div>
+<span class="text-[10px] text-on-surface-muted">Radar</span>
+</div>
+<div class="flex flex-col items-center gap-xs flex-1">
+<div class="w-full bg-annotation-enemy rounded-t opacity-80 hover:opacity-100 transition-opacity" style="height: 85%"></div>
+<span class="text-[10px] text-on-surface-muted">Enemy</span>
+</div>
+<div class="flex flex-col items-center gap-xs flex-1">
+<div class="w-full bg-annotation-item rounded-t opacity-80 hover:opacity-100 transition-opacity" style="height: 15%"></div>
+<span class="text-[10px] text-on-surface-muted">Item</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="h-8 fixed bottom-0 right-0 z-50 bg-surface-container-lowest border-t border-border flex items-center justify-between px-md main-expanded left-0" id="footer">
+<div class="flex items-center gap-md font-mono text-[11px] text-on-surface-muted overflow-hidden whitespace-nowrap">
+<span class="flex items-center gap-1 shrink-0"><div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div> FPS: 144</span>
+<span class="shrink-0">GPU: 42%</span>
+<span class="shrink-0">RTX 4090</span>
+<span class="truncate">Model: YOLOv8-AimBot-v2</span>
+</div>
+<div class="flex items-center gap-md font-mono text-[11px] shrink-0">
+<a class="text-on-surface-muted hover:text-on-surface transition-colors" href="#">System Logs</a>
+<a class="text-on-surface-muted hover:text-on-surface transition-colors" href="#">Documentation</a>
+<span class="text-tertiary">同步成功 (12:45:03)</span>
+</div>
+</footer>
+<script>
+        // Sidebar Toggle Logic
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const mainContent = document.getElementById('main-content');
+        const topHeader = document.getElementById('top-header');
+        const footer = document.getElementById('footer');
+
+        let isCollapsed = false;
+
+        function toggleSidebar() {
+            isCollapsed = !isCollapsed;
+            
+            if (isCollapsed) {
+                sidebar.classList.add('sidebar-collapsed');
+                mainContent.classList.add('main-expanded');
+                topHeader.classList.add('main-expanded');
+                footer.classList.add('main-expanded');
+                toggleIcon.textContent = 'chevron_right';
+            } else {
+                sidebar.classList.remove('sidebar-collapsed');
+                mainContent.classList.remove('main-expanded');
+                topHeader.classList.remove('main-expanded');
+                footer.classList.remove('main-expanded');
+                toggleIcon.textContent = 'chevron_left';
+            }
+        }
+
+        sidebarToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSidebar();
+        });
+
+        sidebar.addEventListener('click', () => {
+            if (isCollapsed) {
+                toggleSidebar();
+            }
+        });
+
+        // Micro-interactions for cards
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

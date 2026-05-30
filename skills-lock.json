@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "react-best-practices": {
+      "source": "trsoliu/react-best-practices",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "4cc7c435036d5c9b23e284e1f7df5ed8510a52cfe31af280d0dcf035b412c79d"
+    }
+  }
+}

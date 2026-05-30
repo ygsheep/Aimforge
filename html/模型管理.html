@@ -1,0 +1,384 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AimForge | Model Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            background-color: #131312;
+            color: #e5e2df;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D3B39;
+            border-radius: 0px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #55433d;
+        }
+        .model-card-active {
+            border-left: 2px solid #ffb59e;
+            background: #20201e;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"annotation-person": "#4A90D9", "inverse-on-surface": "#31302e", "annotation-item": "#FFC107", "inverse-primary": "#99462a", "on-secondary-fixed": "#0d1c2e", "annotation-enemy": "#E53935", "on-tertiary-container": "#003129", "surface-bright": "#393937", "on-background": "#e5e2df", tertiary: "#61dac1", "surface-container-low": "#1c1c1a", error: "#ffb4ab", "primary-container": "#d97757", "error-container": "#93000a", "on-surface": "#e5e2df", "surface-dim": "#131312", "on-tertiary-fixed": "#00201a", outline: "#a38c85", "tertiary-fixed-dim": "#61dac1", "outline-variant": "#55433d", "on-surface-variant": "#dbc1b9", primary: "#ffb59e", "tertiary-fixed": "#80f7dc", "surface-secondary": "#30302E", "on-secondary-fixed-variant": "#3a485b", "on-primary": "#5c1902", "on-surface-muted": "#A39E9A", "surface-container-lowest": "#0e0e0d", "on-primary-fixed-variant": "#7a2f15", "on-error-container": "#ffdad6", surface: "#131312", border: "#3D3B39", secondary: "#b9c7df", "surface-tertiary": "#363432", "surface-container-highest": "#353533", background: "#131312", "surface-variant": "#353533", "secondary-fixed": "#d5e3fc", "on-secondary-container": "#abb9d1", "on-primary-fixed": "#390b00", "on-error": "#690005", "primary-fixed": "#ffdbd0", "secondary-container": "#3c4a5e", "surface-container-high": "#2a2a28", "secondary-fixed-dim": "#b9c7df", "inverse-surface": "#e5e2df", "tertiary-container": "#16a48d", "surface-tint": "#ffb59e", "on-tertiary": "#00382e", "primary-fixed-dim": "#ffb59e", "surface-container": "#20201e", "annotation-radar": "#4CAF50", "on-primary-container": "#541400", "on-tertiary-fixed-variant": "#005144", "on-secondary": "#233144"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {sm: "8px", lg: "24px", "panel-width": "280px", xl: "32px", unit: "4px", md: "16px", xs: "4px", gutter: "12px"}, fontFamily: {"headline-lg": ["Hanken Grotesk"], "body-xs": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "label-caps": ["Inter"], "headline-md": ["Hanken Grotesk"], "headline-xl": ["Hanken Grotesk"], mono: ["JetBrains Mono"], headline: ["Hanken Grotesk"], display: ["Hanken Grotesk"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"headline-lg": ["20px", {lineHeight: "28px", fontWeight: "600"}], "body-xs": ["12px", {lineHeight: "18px", fontWeight: "400"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700"}], "headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}], "headline-xl": ["24px", {lineHeight: "32px", fontWeight: "600"}], mono: ["13px", {lineHeight: "20px", fontWeight: "400"}]}}}};</script>
+<style>
+    #sidebar.collapsed {
+        width: 64px;
+    }
+    #sidebar.collapsed .sidebar-label {
+        opacity: 0;
+        pointer-events: none;
+        width: 0;
+    }
+    #sidebar.collapsed #toggle-icon {
+        transform: rotate(180deg);
+    }
+    body:has(#sidebar.collapsed) main {
+        padding-left: 64px;
+    }
+</style></head>
+<body class="font-body-md text-body-md flex h-screen w-full">
+<!-- Left Side Navigation -->
+<aside class="bg-surface-container text-primary font-label-caps fixed inset-y-0 left-0 w-[280px] border-r border-border flex flex-col z-30 transition-all duration-300 ease-in-out group" id="sidebar">
+<div class="px-md h-14 flex items-center justify-between border-b border-border">
+<div class="sidebar-label transition-opacity duration-200 overflow-hidden whitespace-nowrap">
+<h1 class="font-headline-md text-headline-md text-primary">AimForge</h1>
+<p class="text-on-surface-muted font-label-caps text-[10px] tracking-widest uppercase">Pro Annotator</p>
+</div>
+<button class="p-1 hover:bg-surface-tertiary rounded transition-colors text-on-surface-variant" id="sidebar-toggle">
+<span class="material-symbols-outlined transition-transform duration-300" data-icon="chevron_left" id="toggle-icon">chevron_left</span>
+</button>
+</div>
+<nav class="flex-grow mt-md space-y-1">
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="brush">brush</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">画布</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-primary font-bold border-l-2 border-primary bg-surface-tertiary" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="neurology">neurology</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">模型</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="video_library">video_library</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">帧列表</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="model_training">model_training</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">训练</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="biotech">biotech</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">测试</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col h-full bg-background overflow-hidden pl-[280px] transition-[padding] duration-300">
+<!-- Top App Bar -->
+
+<!-- Sub-Header / Tool Bar -->
+<section class="h-14 border-b border-border flex items-center justify-between px-md bg-surface-container-lowest">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">模型仓库</h2>
+<div class="flex gap-xs ml-lg">
+<button class="bg-primary-container text-on-primary-container font-label-caps px-md py-sm rounded-lg flex items-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="upload_file">upload_file</span>
+<span class="">导入模型</span>
+</button>
+<button class="border border-border text-on-surface-variant font-label-caps px-md py-sm rounded-lg flex items-center gap-xs hover:bg-surface-tertiary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+<span class="">重新扫描目录</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-muted text-sm" data-icon="search">search</span>
+<input class="bg-surface-tertiary border border-border rounded pl-xl pr-sm py-1 font-mono text-body-xs focus:border-primary outline-none w-64" placeholder="搜索引擎..." type="text">
+</div>
+</section>
+<!-- Content Split View -->
+<div class="flex flex-grow overflow-hidden">
+<!-- Model Grid/List -->
+<section class="flex-grow overflow-y-auto p-md space-y-md">
+<!-- Active Model -->
+<div class="space-y-sm">
+<h3 class="font-label-caps text-on-surface-muted text-[10px] tracking-widest uppercase">当前已加载</h3>
+<div class="model-card-active border border-border p-md flex items-center justify-between group transition-all" style="transform: translateY(0px);">
+<div class="flex items-center gap-lg">
+<div class="w-10 h-10 bg-primary/10 border border-primary/20 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-primary" data-icon="memory">memory</span>
+</div>
+<div>
+<div class="flex items-center gap-sm">
+<span class="font-mono font-bold text-on-surface">YOLOv8_CS_ULTRA_640.engine</span>
+<span class="bg-annotation-enemy/10 text-annotation-enemy font-label-caps text-[9px] px-unit rounded border border-annotation-enemy/20">LIVE</span>
+</div>
+<div class="flex items-center gap-md mt-xs text-on-surface-muted font-mono text-[11px]">
+<span class="">V 2.1.4</span>
+<span class="">Framework: TensorRT 8.6</span>
+<span class="">Input: [1, 3, 640, 640]</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex flex-col items-end mr-md">
+<span class="text-primary font-mono text-[11px]">Inference: 2.4ms</span>
+<span class="text-on-surface-muted font-mono text-[10px]">Precision: FP16</span>
+</div>
+<button class="bg-surface-tertiary border border-border p-xs rounded hover:border-error hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="eject">eject</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Available Models -->
+<div class="space-y-sm mt-xl">
+<h3 class="font-label-caps text-on-surface-muted text-[10px] tracking-widest uppercase">本地模型 (4)</h3>
+<div class="grid grid-cols-1 @2xl:grid-cols-2 gap-sm">
+<!-- Model Card 1 -->
+<div class="bg-surface-container-low border border-border p-md hover:border-primary-container transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-mono text-on-surface font-bold text-sm">HEADSHOT_A_SNARE.engine</span>
+<span class="bg-surface-tertiary text-on-surface-muted font-label-caps text-[9px] px-unit rounded">FP32</span>
+</div>
+<div class="grid grid-cols-2 gap-xs mb-md">
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Resolution</span>
+<span class="text-[11px] font-mono">1280x720</span>
+</div>
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Created</span>
+<span class="text-[11px] font-mono">2023.10.12</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-border pt-sm">
+<div class="flex gap-xs">
+<button class="bg-surface-tertiary hover:bg-primary-container hover:text-on-primary-container p-xs rounded transition-colors" title="Load Model">
+<span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="bg-surface-tertiary hover:bg-surface-container-high p-xs rounded transition-colors" title="Edit Metadata">
+<span class="material-symbols-outlined text-sm" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+<button class="text-on-surface-muted hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Model Card 2 -->
+<div class="bg-surface-container-low border border-border p-md hover:border-primary-container transition-all cursor-pointer group" style="transform: translateY(0px);">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-mono text-on-surface font-bold text-sm">ESP_RADAR_V1.engine</span>
+<span class="bg-annotation-radar/10 text-annotation-radar font-label-caps text-[9px] px-unit rounded">INT8</span>
+</div>
+<div class="grid grid-cols-2 gap-xs mb-md">
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Resolution</span>
+<span class="text-[11px] font-mono">320x320</span>
+</div>
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Created</span>
+<span class="text-[11px] font-mono">2023.11.01</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-border pt-sm">
+<div class="flex gap-xs">
+<button class="bg-surface-tertiary hover:bg-primary-container hover:text-on-primary-container p-xs rounded transition-colors" title="Load Model">
+<span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="bg-surface-tertiary hover:bg-surface-container-high p-xs rounded transition-colors" title="Edit Metadata">
+<span class="material-symbols-outlined text-sm" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+<button class="text-on-surface-muted hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Model Card 3 -->
+<div class="bg-surface-container-low border border-border p-md hover:border-primary-container transition-all cursor-pointer group" style="transform: translateY(0px);">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-mono text-on-surface font-bold text-sm">ENEM_SKELETON_LITE.engine</span>
+<span class="bg-surface-tertiary text-on-surface-muted font-label-caps text-[9px] px-unit rounded">FP16</span>
+</div>
+<div class="grid grid-cols-2 gap-xs mb-md">
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Resolution</span>
+<span class="text-[11px] font-mono">640x640</span>
+</div>
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Created</span>
+<span class="text-[11px] font-mono">2023.12.15</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-border pt-sm">
+<div class="flex gap-xs">
+<button class="bg-surface-tertiary hover:bg-primary-container hover:text-on-primary-container p-xs rounded transition-colors" title="Load Model">
+<span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="bg-surface-tertiary hover:bg-surface-container-high p-xs rounded transition-colors" title="Edit Metadata">
+<span class="material-symbols-outlined text-sm" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+<button class="text-on-surface-muted hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Model Card 4 -->
+<div class="bg-surface-container-low border border-border p-md hover:border-primary-container transition-all cursor-pointer group" style="transform: translateY(0px);">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-mono text-on-surface font-bold text-sm">MAP_OBJ_DETECT.engine</span>
+<span class="bg-surface-tertiary text-on-surface-muted font-label-caps text-[9px] px-unit rounded">FP16</span>
+</div>
+<div class="grid grid-cols-2 gap-xs mb-md">
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Resolution</span>
+<span class="text-[11px] font-mono">416x416</span>
+</div>
+<div class="bg-surface-tertiary/50 p-xs flex flex-col">
+<span class="text-[9px] text-on-surface-muted font-label-caps uppercase">Created</span>
+<span class="text-[11px] font-mono">2024.01.05</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-border pt-sm">
+<div class="flex gap-xs">
+<button class="bg-surface-tertiary hover:bg-primary-container hover:text-on-primary-container p-xs rounded transition-colors" title="Load Model">
+<span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="bg-surface-tertiary hover:bg-surface-container-high p-xs rounded transition-colors" title="Edit Metadata">
+<span class="material-symbols-outlined text-sm" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+<button class="text-on-surface-muted hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Benchmarking Section -->
+<div class="mt-xl bg-surface-container-high/30 border border-border p-md rounded-lg">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-tertiary" data-icon="speed">speed</span>
+<h4 class="font-headline-md text-on-surface">System Performance History</h4>
+</div>
+<div class="h-32 flex items-end gap-[2px]">
+<!-- Simple visual graph bars -->
+<div class="bg-tertiary/20 w-full h-[40%] hover:bg-tertiary/40 transition-colors"></div>
+<div class="bg-tertiary/20 w-full h-[45%]"></div>
+<div class="bg-tertiary/20 w-full h-[42%]"></div>
+<div class="bg-tertiary/20 w-full h-[55%]"></div>
+<div class="bg-tertiary/20 w-full h-[60%]"></div>
+<div class="bg-tertiary/20 w-full h-[75%]"></div>
+<div class="bg-tertiary/40 w-full h-[85%] border-t-2 border-tertiary"></div>
+<div class="bg-tertiary/20 w-full h-[80%]"></div>
+<div class="bg-tertiary/20 w-full h-[70%]"></div>
+<div class="bg-tertiary/20 w-full h-[65%]"></div>
+<div class="bg-tertiary/20 w-full h-[60%]"></div>
+<div class="bg-tertiary/20 w-full h-[50%]"></div>
+</div>
+<div class="flex justify-between mt-sm text-[10px] font-mono text-on-surface-muted">
+<span class="">SESSION_START: 09:00</span>
+<span class="">AVG_LATENCY: 2.6ms</span>
+<span class="">MAX_STABILITY: 99.8%</span>
+</div>
+</div>
+</section>
+<!-- Right Detail Panel -->
+<aside class="bg-surface-container text-primary font-label-caps fixed inset-y-0 left-0 w-[280px] border-r border-border flex flex-col z-30 transition-all duration-300 ease-in-out group" id="sidebar">
+<div class="px-md h-14 flex items-center justify-between border-b border-border">
+<div class="sidebar-label transition-opacity duration-200 overflow-hidden whitespace-nowrap">
+<h1 class="font-headline-md text-headline-md text-primary">AimForge</h1>
+<p class="text-on-surface-muted font-label-caps text-[10px] tracking-widest uppercase">Pro Annotator</p>
+</div>
+<button class="p-1 hover:bg-surface-tertiary rounded transition-colors text-on-surface-variant" id="sidebar-toggle">
+<span class="material-symbols-outlined transition-transform duration-300" data-icon="chevron_left" id="toggle-icon">chevron_left</span>
+</button>
+</div>
+<nav class="flex-grow mt-md space-y-1">
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="brush">brush</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">画布</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-primary font-bold border-l-2 border-primary bg-surface-tertiary" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="neurology">neurology</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">模型</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="video_library">video_library</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">帧列表</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="model_training">model_training</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">训练</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm transition-all duration-150 text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined flex-shrink-0" data-icon="biotech">biotech</span>
+<span class="sidebar-label transition-opacity duration-200 whitespace-nowrap">测试</span>
+</a>
+</nav>
+</aside>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low text-tertiary font-mono text-body-xs h-8 border-t border-border shrink-0 flex justify-between items-center px-md w-full z-50" style="transform: translateY(0px);">
+<div class="flex items-center gap-lg"><span class="flex items-center gap-xs"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>系统: 144 FPS</span><span class="text-tertiary">GPU: 62%</span><span class="text-tertiary">显示: 4.2GB</span><span class="text-on-surface-muted">模型: YOLOv8-Live</span></div>
+<div class="flex items-center gap-md"><a class="flex items-center gap-xs hover:text-on-surface transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="settings">settings</span>
+<span class="">设置</span>
+</a>
+<span class="text-border">|</span>
+<a class="flex items-center gap-xs hover:text-on-surface transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="">支持</span>
+</a>
+<span class="text-border">|</span>
+<a class="hover:text-on-surface transition-colors cursor-pointer" href="#">文档</a>
+<span class="text-border">|</span>
+<a class="hover:text-on-surface transition-colors cursor-pointer" href="#">日志</a>
+<span class="text-border">|</span>
+<a class="hover:text-on-surface transition-colors cursor-pointer" href="#">接口</a></div>
+</footer>
+</main>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('.model-card-active, .bg-surface-container-low').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-1px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('collapsed');
+    });
+
+    sidebar.addEventListener('click', () => {
+        if (sidebar.classList.contains('collapsed')) {
+            sidebar.classList.remove('collapsed');
+        }
+    });
+</script>
+
+</body></html>

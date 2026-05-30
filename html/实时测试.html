@@ -1,0 +1,322 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>AimForge - 实时测试</title><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; } ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #3D3B39; border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: #55433d; } .canvas-grid { background-image: radial-gradient(circle, #3D3B39 1px, transparent 1px); background-size: 24px 24px; } @keyframes pulse-red { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } } .live-dot { animation: pulse-red 1.5s infinite; } #sidebar.w-\[64px\] .sidebar-content { opacity: 0; pointer-events: none; width: 0; margin-left: 0; overflow: hidden; } #sidebar.w-\[64px\] #toggle-icon { transform: rotate(180deg); } .main-transition { transition: margin-left 0.3s ease-in-out, padding-left 0.3s ease-in-out, left 0.3s ease-in-out; } </style><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"annotation-radar": "#4CAF50", "secondary-fixed-dim": "#b9c7df", "inverse-on-surface": "#31302e", tertiary: "#61dac1", "tertiary-fixed-dim": "#61dac1", "on-primary": "#5c1902", "on-primary-container": "#541400", error: "#ffb4ab", "annotation-item": "#FFC107", "error-container": "#93000a", "on-primary-fixed": "#390b00", "on-error": "#690005", surface: "#131312", "surface-dim": "#131312", "on-background": "#e5e2df", "on-error-container": "#ffdad6", "on-secondary": "#233144", "on-surface": "#e5e2df", "on-tertiary-fixed": "#00201a", "surface-container-highest": "#353533", "on-tertiary-fixed-variant": "#005144", "tertiary-container": "#16a48d", "tertiary-fixed": "#80f7dc", "surface-variant": "#353533", "on-surface-muted": "#A39E9A", "surface-secondary": "#30302E", "annotation-person": "#4A90D9", "inverse-primary": "#99462a", "surface-tertiary": "#363432", "on-tertiary-container": "#003129", "surface-container-low": "#1c1c1a", "secondary-fixed": "#d5e3fc", "secondary-container": "#3c4a5e", "surface-container-lowest": "#0e0e0d", "annotation-enemy": "#E53935", "on-surface-variant": "#dbc1b9", "primary-fixed": "#ffdbd0", "on-tertiary": "#00382e", border: "#3D3B39", "inverse-surface": "#e5e2df", "primary-fixed-dim": "#ffb59e", "on-secondary-fixed": "#0d1c2e", background: "#131312", "surface-container": "#20201e", "surface-container-high": "#2a2a28", "outline-variant": "#55433d", "primary-container": "#d97757", "on-primary-fixed-variant": "#7a2f15", "on-secondary-container": "#abb9d1", "surface-bright": "#393937", primary: "#ffb59e", secondary: "#b9c7df", "surface-tint": "#ffb59e", "on-secondary-fixed-variant": "#3a485b", outline: "#a38c85"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {xl: "32px", unit: "4px", lg: "24px", gutter: "12px", sm: "8px", md: "16px", xs: "4px", "panel-width": "280px"}, fontFamily: {mono: ["JetBrains Mono"], "headline-lg": ["Hanken Grotesk"], "body-xs": ["Inter"], "body-md": ["Inter"], "label-caps": ["Inter"], "body-sm": ["Inter"], "headline-xl": ["Hanken Grotesk"], "headline-md": ["Hanken Grotesk"], headline: ["Hanken Grotesk"], display: ["Hanken Grotesk"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {mono: ["13px", {lineHeight: "20px", fontWeight: "400"}], "headline-lg": ["20px", {lineHeight: "28px", fontWeight: "600"}], "body-xs": ["12px", {lineHeight: "18px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "headline-xl": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}]}}}};</script></head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 selection:text-primary overflow-hidden h-screen flex">
+<!-- SideNavBar Component -->
+<aside class="w-[280px] h-full fixed left-0 top-0 flex flex-col bg-surface border-r border-border transition-all duration-300 ease-in-out z-30 group overflow-hidden" id="sidebar" onclick="if(this.classList.contains('w-\[64px\]')) { toggleSidebar(); }">
+<div class="p-lg flex items-center justify-between min-h-[100px]">
+<div class="flex flex-col sidebar-content transition-opacity duration-300">
+<h1 class="font-headline-xl text-headline-xl font-bold text-primary whitespace-nowrap">AimForge</h1>
+<p class="font-body-sm text-body-sm text-on-surface-muted whitespace-nowrap">AI Suite v2.4</p>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-secondary text-on-surface-muted transition-transform duration-300" id="sidebar-toggle" onclick="event.stopPropagation(); toggleSidebar();">
+<span class="material-symbols-outlined" id="toggle-icon">chevron_left</span>
+</button>
+</div>
+<nav class="flex-1 px-sm">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center gap-md px-[14px] py-sm rounded transition-colors duration-200 text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">draw</span>
+<span class="font-body-sm text-body-sm sidebar-content transition-opacity duration-300 whitespace-nowrap">画布</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-[14px] py-sm rounded transition-colors duration-200 text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">deployed_code</span>
+<span class="font-body-sm text-body-sm sidebar-content transition-opacity duration-300 whitespace-nowrap">模型</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-[14px] py-sm rounded transition-colors duration-200 text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-body-sm text-body-sm sidebar-content transition-opacity duration-300 whitespace-nowrap">帧列表</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-[14px] py-sm rounded transition-colors duration-200 text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">model_training</span>
+<span class="font-body-sm text-body-sm sidebar-content transition-opacity duration-300 whitespace-nowrap">训练</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-[14px] py-sm rounded transition-colors duration-200 text-primary border-l-2 border-primary bg-surface-tertiary" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-body-sm text-body-sm sidebar-content transition-opacity duration-300 whitespace-nowrap">测试</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-sm py-lg border-t border-border mt-auto">
+<div class="flex items-center gap-md px-[14px] py-sm text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface rounded cursor-pointer transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm sidebar-content transition-opacity duration-300 whitespace-nowrap">设置</span>
+</div>
+<div class="flex items-center gap-md px-[14px] py-sm text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface rounded cursor-pointer transition-colors">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm sidebar-content transition-opacity duration-300 whitespace-nowrap">关于</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full bg-background relative main-transition ml-[280px]" id="main-content">
+<!-- Header -->
+<header class="h-14 flex items-center justify-between px-lg border-b border-border bg-surface-container/50 backdrop-blur-md sticky top-0 z-10">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-lg text-headline-lg">实时测试</h2>
+<div class="flex items-center gap-xs px-sm py-[2px] bg-error/10 border border-error/20 rounded-full">
+<span class="w-2 h-2 bg-error rounded-full live-dot"></span>
+<span class="font-mono text-[10px] text-error font-bold tracking-wider">LIVE</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm bg-surface-tertiary px-sm py-1 rounded border border-border">
+<span class="font-mono text-body-xs text-on-surface-muted">Model:</span>
+<span class="font-mono text-body-xs text-primary font-bold">YOLO-v8-AF_custom</span>
+</div>
+<button class="bg-primary-container hover:brightness-110 text-on-primary-container px-md py-1.5 rounded font-body-sm transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">stop_circle</span>
+                    停止测试
+                </button>
+</div>
+</header>
+<!-- Dynamic Grid Layout -->
+<div class="flex-1 p-gutter grid grid-cols-12 grid-rows-6 gap-gutter overflow-hidden">
+<!-- Live Preview Area -->
+<section class="col-span-9 row-span-4 bg-surface-container-lowest border border-border rounded-lg relative overflow-hidden canvas-grid">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative w-[95%] h-[95%] border border-border shadow-2xl">
+<img alt="FPS Game Scene" class="w-full h-full object-cover opacity-80" data-alt="A first-person perspective of a competitive tactical shooter game set in a gritty industrial environment. The scene is high-contrast with deep shadows and cinematic lighting. Digital overlays show active bounding boxes in vibrant red and blue, highlighting enemy players and equipment. The aesthetic is technical and immersive, reminiscent of high-end tactical AI development interfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjGXMN7dft5mJ8fuV7KgmEbAIYsi1wFtwY8BWmlGz3fdEh5IcxtO_f4S-iYQiRwcpokGkGdakqTw-hHtmJ_CqP0yO8PI7GnFyhprNhtrtXC_jVVhah3E7XmdKdeAY19rLVWQbqN5exjPsf2aOAkjrbaZT0PCs5DMFWsYVs7iZnmC23dr_eOq60K-uwqCucod41bonU0X_dgjjn-oOn1L96Di-hAklsxf5qcDog1KB_uM3Ms7SETPPs3HIgLKJqoiyb9fa_5NEAZojI">
+<!-- Bounding Boxes Overlay -->
+<div class="absolute inset-0 pointer-events-none">
+<!-- Enemy Detection -->
+<div class="absolute top-[20%] left-[35%] w-24 h-48 border-2 border-annotation-enemy bg-annotation-enemy/15">
+<div class="absolute -top-6 left-0 bg-annotation-enemy text-white font-mono text-[10px] px-1 py-0.5 whitespace-nowrap">ENEMY 98.4%</div>
+</div>
+<!-- Person Detection -->
+<div class="absolute top-[45%] left-[60%] w-20 h-40 border-2 border-annotation-person bg-annotation-person/15">
+<div class="absolute -top-6 left-0 bg-annotation-person text-white font-mono text-[10px] px-1 py-0.5 whitespace-nowrap">PERSON 94.1%</div>
+</div>
+<!-- Radar Detection -->
+<div class="absolute bottom-[10%] right-[10%] w-32 h-32 border-2 border-annotation-radar bg-annotation-radar/15">
+<div class="absolute -top-6 left-0 bg-annotation-radar text-white font-mono text-[10px] px-1 py-0.5 whitespace-nowrap">RADAR_HUD 99.9%</div>
+</div>
+</div>
+<!-- HUD Elements -->
+<div class="absolute top-4 right-4 flex flex-col gap-xs items-end">
+<div class="bg-black/60 backdrop-blur-sm px-sm py-1 rounded text-right">
+<div class="text-[10px] text-on-surface-muted font-mono uppercase tracking-widest">Resolution</div>
+<div class="text-sm font-mono text-on-surface">1920 × 1080</div>
+</div>
+<div class="bg-black/60 backdrop-blur-sm px-sm py-1 rounded text-right">
+<div class="text-[10px] text-on-surface-muted font-mono uppercase tracking-widest">Stream Source</div>
+<div class="text-sm font-mono text-on-surface">Display_0.capture</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-2 left-4 flex gap-md">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 bg-annotation-enemy"></div>
+<span class="text-[11px] font-mono text-on-surface-muted">Enemy</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 bg-annotation-person"></div>
+<span class="text-[11px] font-mono text-on-surface-muted">Person</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 bg-annotation-radar"></div>
+<span class="text-[11px] font-mono text-on-surface-muted">HUD</span>
+</div>
+</div>
+</section>
+<!-- Detection Log -->
+<section class="col-span-3 row-span-4 bg-surface-container border border-border rounded-lg flex flex-col">
+<div class="px-md py-sm border-b border-border bg-surface-secondary flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-sm">检测日志</span>
+<span class="material-symbols-outlined text-on-surface-muted text-[16px] cursor-pointer hover:text-on-surface">filter_list</span>
+</div>
+<div class="flex-1 overflow-y-auto font-mono text-[11px]">
+<div class="divide-y divide-border">
+<div class="p-sm flex justify-between items-center hover:bg-surface-tertiary transition-colors">
+<div class="flex flex-col">
+<span class="text-primary">Enemy</span>
+<span class="text-[9px] text-on-surface-muted">14:20:05.122</span>
+</div>
+<span class="text-annotation-radar">98.4%</span>
+</div>
+<div class="p-sm flex justify-between items-center bg-surface-tertiary/30">
+<div class="flex flex-col">
+<span class="text-secondary">Person</span>
+<span class="text-[9px] text-on-surface-muted">14:20:04.981</span>
+</div>
+<span class="text-annotation-radar">94.1%</span>
+</div>
+<div class="p-sm flex justify-between items-center hover:bg-surface-tertiary transition-colors">
+<div class="flex flex-col">
+<span class="text-primary">Enemy</span>
+<span class="text-[9px] text-on-surface-muted">14:20:04.850</span>
+</div>
+<span class="text-annotation-radar">91.0%</span>
+</div>
+<!-- Mock data repeat -->
+<div class="p-sm flex justify-between items-center hover:bg-surface-tertiary transition-colors">
+<div class="flex flex-col">
+<span class="text-tertiary">Radar_HUD</span>
+<span class="text-[9px] text-on-surface-muted">14:20:04.721</span>
+</div>
+<span class="text-annotation-radar">99.9%</span>
+</div>
+<div class="p-sm flex justify-between items-center hover:bg-surface-tertiary transition-colors">
+<div class="flex flex-col">
+<span class="text-primary">Enemy</span>
+<span class="text-[9px] text-on-surface-muted">14:20:04.550</span>
+</div>
+<span class="text-annotation-radar">87.3%</span>
+</div>
+<div class="p-sm flex justify-between items-center hover:bg-surface-tertiary transition-colors">
+<div class="flex flex-col">
+<span class="text-primary">Enemy</span>
+<span class="text-[9px] text-on-surface-muted">14:20:04.210</span>
+</div>
+<span class="text-annotation-radar">92.1%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Performance Monitor -->
+<section class="col-span-6 row-span-2 bg-surface-container border border-border rounded-lg p-md flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<span class="font-headline-md text-headline-md text-sm">性能监控</span>
+<div class="flex gap-md">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-mono text-[10px] text-on-surface-muted">FPS</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-mono text-[10px] text-on-surface-muted">Latency (ms)</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex gap-md">
+<!-- Fake Graph 1: FPS -->
+<div class="flex-1 border-l border-b border-border/50 relative flex items-end">
+<div class="absolute inset-x-0 bottom-0 h-[80%] bg-gradient-to-t from-primary/10 to-transparent"></div>
+<svg class="w-full h-full overflow-visible">
+<path d="M0 40 L40 35 L80 45 L120 42 L160 38 L200 45 L240 40 L280 35 L320 38 L360 42 L400 35" fill="none" stroke="#ffb59e" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+<span class="absolute top-0 right-0 font-mono text-headline-xl text-primary">144 <span class="text-xs text-on-surface-muted">FPS</span></span>
+</div>
+<!-- Fake Graph 2: Latency -->
+<div class="flex-1 border-l border-b border-border/50 relative flex items-end">
+<div class="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-tertiary/10 to-transparent"></div>
+<svg class="w-full h-full overflow-visible">
+<path d="M0 80 L40 75 L80 85 L120 72 L160 78 L200 85 L240 80 L280 75 L320 78 L360 82 L400 75" fill="none" stroke="#61dac1" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+<span class="absolute top-0 right-0 font-mono text-headline-xl text-tertiary">6.2 <span class="text-xs text-on-surface-muted">MS</span></span>
+</div>
+</div>
+</section>
+<!-- Hardware Stats -->
+<section class="col-span-6 row-span-2 bg-surface-container border border-border rounded-lg p-md">
+<span class="font-headline-md text-headline-md text-sm block mb-md">硬件状态</span>
+<div class="grid grid-cols-3 gap-md">
+<!-- GPU -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-end">
+<span class="text-[11px] text-on-surface-muted font-bold uppercase">GPU Usage</span>
+<span class="font-mono text-sm text-primary">42%</span>
+</div>
+<div class="h-1.5 bg-surface-tertiary rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[42%]"></div>
+</div>
+<span class="text-[9px] text-on-surface-muted font-mono">RTX 4090 D</span>
+</div>
+<!-- VRAM -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-end">
+<span class="text-[11px] text-on-surface-muted font-bold uppercase">VRAM</span>
+<span class="font-mono text-sm text-secondary">3.2 GB</span>
+</div>
+<div class="h-1.5 bg-surface-tertiary rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[28%]"></div>
+</div>
+<span class="text-[9px] text-on-surface-muted font-mono">Total: 24.0 GB</span>
+</div>
+<!-- CPU -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-end">
+<span class="text-[11px] text-on-surface-muted font-bold uppercase">CPU Load</span>
+<span class="font-mono text-sm text-on-surface">18%</span>
+</div>
+<div class="h-1.5 bg-surface-tertiary rounded-full overflow-hidden">
+<div class="h-full bg-on-surface-muted w-[18%]"></div>
+</div>
+<span class="text-[9px] text-on-surface-muted font-mono">Core i9-14900K</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-border flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[16px]">thermostat</span>
+<span class="font-mono text-xs text-on-surface">GPU: 52°C</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">memory</span>
+<span class="font-mono text-xs text-on-surface">Mem: 14.8 GB</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary text-[16px]">speed</span>
+<span class="font-mono text-xs text-on-surface">PCIe: 16GT/s</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="h-8 fixed bottom-0 right-0 bg-surface-container border-t border-border flex justify-between items-center px-lg w-full z-10 main-transition left-[280px]" id="main-footer">
+<div class="flex items-center gap-md">
+<span class="font-mono text-mono text-xs text-on-surface-muted">System Stats: 144 FPS | GPU: 42% | MEM: 3.2GB | Active: YOLO-v8-AF</span>
+</div>
+<div class="flex items-center gap-lg">
+<span class="font-mono text-mono text-xs text-on-surface-muted hover:text-primary cursor-pointer transition-colors">Docs</span>
+<span class="font-mono text-mono text-xs text-on-surface-muted hover:text-primary cursor-pointer transition-colors">Logs</span>
+<span class="font-mono text-mono text-xs text-on-surface-muted hover:text-primary cursor-pointer transition-colors">API</span>
+<div class="flex items-center gap-xs ml-md">
+<span class="w-1.5 h-1.5 bg-annotation-radar rounded-full"></span>
+<span class="font-mono text-[10px] text-on-surface-muted uppercase">Engine Online</span>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for live simulation
+        setInterval(() => {
+            const fps = Math.floor(Math.random() * (146 - 142) + 142);
+            const latency = (Math.random() * (6.5 - 5.8) + 5.8).toFixed(1);
+            
+            // This is just representative, since we aren't updating the DOM to avoid bloat
+            // But logic could go here for real-time dashboard feel.
+        }, 1000);
+    </script>
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const main = document.getElementById('main-content');
+    const footer = document.getElementById('main-footer');
+    const isCollapsed = sidebar.classList.contains('w-[64px]');
+
+    if (isCollapsed) {
+      sidebar.classList.remove('w-[64px]');
+      sidebar.classList.add('w-[280px]');
+      main.classList.remove('ml-[64px]');
+      main.classList.add('ml-[280px]');
+      footer.classList.remove('left-[64px]');
+      footer.classList.add('left-[280px]');
+    } else {
+      sidebar.classList.remove('w-[280px]');
+      sidebar.classList.add('w-[64px]');
+      main.classList.remove('ml-[280px]');
+      main.classList.add('ml-[64px]');
+      footer.classList.remove('left-[280px]');
+      footer.classList.add('left-[64px]');
+    }
+  }
+</script></body></html>

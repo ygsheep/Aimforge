@@ -1,0 +1,198 @@
+/* AimForge Design System - 基于 Stitch Design Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Hanken+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surface Colors - 深色沉浸式 */
+  --surface: #131312;
+  --surface-dim: #131312;
+  --surface-bright: #393937;
+  --surface-container-lowest: #0e0e0d;
+  --surface-container-low: #1c1c1a;
+  --surface-container: #20201e;
+  --surface-container-high: #2a2a28;
+  --surface-container-highest: #353533;
+  --surface-secondary: #30302E;
+  --surface-tertiary: #363432;
+
+  /* Primary - 暖色强调 */
+  --primary: #ffb59e;
+  --primary-container: #d97757;
+  --on-primary: #5c1902;
+  --on-primary-container: #541400;
+  --primary-fixed: #ffdbd0;
+  --primary-fixed-dim: #ffb59e;
+  --on-primary-fixed: #390b00;
+  --on-primary-fixed-variant: #7a2f15;
+  --surface-tint: #ffb59e;
+
+  /* Secondary */
+  --secondary: #b9c7df;
+  --secondary-container: #3c4a5e;
+  --on-secondary: #233144;
+  --on-secondary-container: #abb9d1;
+  --secondary-fixed: #d5e3fc;
+  --secondary-fixed-dim: #b9c7df;
+  --on-secondary-fixed: #0d1c2e;
+  --on-secondary-fixed-variant: #3a485b;
+
+  /* Tertiary */
+  --tertiary: #61dac1;
+  --tertiary-container: #16a48d;
+  --on-tertiary: #00382e;
+  --on-tertiary-container: #003129;
+  --tertiary-fixed: #80f7dc;
+  --tertiary-fixed-dim: #61dac1;
+  --on-tertiary-fixed: #00201a;
+  --on-tertiary-fixed-variant: #005144;
+
+  /* Error */
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error: #690005;
+  --on-error-container: #ffdad6;
+
+  /* On Surface */
+  --on-surface: #e5e2df;
+  --on-surface-variant: #dbc1b9;
+
+  /* Inverse */
+  --inverse-surface: #e5e2df;
+  --inverse-on-surface: #31302e;
+  --inverse-primary: #99462a;
+
+  /* Outline */
+  --outline: #a38c85;
+  --outline-variant: #55433d;
+
+  /* Annotation Colors - 高可见度标注色 */
+  --annotation-person: #4A90D9;
+  --annotation-radar: #4CAF50;
+  --annotation-enemy: #E53935;
+  --annotation-item: #FFC107;
+
+  /* Border */
+  --border: #3D3B39;
+
+  /* Typography */
+  --font-headline: 'Hanken Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-gutter: 12px;
+  --panel-width: 280px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* 基础重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.625;
+  color: var(--on-surface);
+  background-color: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 181, 158, 0.25);
+}
+
+/* 滚动条 - 极简风格 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+
+/* 焦点样式 - 扁平化设计 */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* 按钮基础样式 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* 输入框基础样式 */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: var(--surface-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+/* 代码样式 */
+code, pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 链接样式 */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-fixed);
+}

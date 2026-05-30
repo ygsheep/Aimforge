@@ -1,0 +1,731 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        /* Custom Scrollbar for Technical Minimalist look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D3B39;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #55433d;
+        }
+        .canvas-bg {
+            background-image: radial-gradient(#20201e 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Sidebar transition styles from SCREEN_27 */
+        #sidebar {
+            width: 260px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #sidebar .nav-label, 
+        #sidebar .logo-text,
+        #sidebar .version-text,
+        #sidebar .section-title {
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .sidebar-collapsed {
+            width: 64px !important;
+        }
+        .sidebar-collapsed .nav-label,
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .version-text,
+        .sidebar-collapsed .section-title {
+            opacity: 0;
+            pointer-events: none;
+            width: 0;
+            overflow: hidden;
+        }
+        
+        #main-wrapper {
+            transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "annotation-person": "#4A90D9",
+                        "inverse-on-surface": "#31302e",
+                        "annotation-item": "#FFC107",
+                        "inverse-primary": "#99462a",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "annotation-enemy": "#E53935",
+                        "on-tertiary-container": "#003129",
+                        "surface-bright": "#393937",
+                        "on-background": "#e5e2df",
+                        tertiary: "#61dac1",
+                        "surface-container-low": "#1c1c1a",
+                        error: "#ffb4ab",
+                        "primary-container": "#d97757",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2df",
+                        "surface-dim": "#131312",
+                        "on-tertiary-fixed": "#00201a",
+                        outline: "#a38c85",
+                        "tertiary-fixed-dim": "#61dac1",
+                        "outline-variant": "#55433d",
+                        "on-surface-variant": "#dbc1b9",
+                        primary: "#ffb59e",
+                        "tertiary-fixed": "#80f7dc",
+                        "surface-secondary": "#30302E",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-primary": "#5c1902",
+                        "on-surface-muted": "#A39E9A",
+                        "surface-container-lowest": "#0e0e0d",
+                        "on-primary-fixed-variant": "#7a2f15",
+                        "on-error-container": "#ffdad6",
+                        surface: "#131312",
+                        border: "#3D3B39",
+                        secondary: "#b9c7df",
+                        "surface-tertiary": "#363432",
+                        "surface-container-highest": "#353533",
+                        background: "#131312",
+                        "surface-variant": "#353533",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-secondary-container": "#abb9d1",
+                        "on-primary-fixed": "#390b00",
+                        "on-error": "#690005",
+                        "primary-fixed": "#ffdbd0",
+                        "secondary-container": "#3c4a5e",
+                        "surface-container-high": "#2a2a28",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "inverse-surface": "#e5e2df",
+                        "tertiary-container": "#16a48d",
+                        "surface-tint": "#ffb59e",
+                        "on-tertiary": "#00382e",
+                        "primary-fixed-dim": "#ffb59e",
+                        "surface-container": "#20201e",
+                        "annotation-radar": "#4CAF50",
+                        "on-primary-container": "#541400",
+                        "on-tertiary-fixed-variant": "#005144",
+                        "on-secondary": "#233144"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        sm: "8px",
+                        lg: "24px",
+                        "panel-width": "280px",
+                        xl: "32px",
+                        unit: "4px",
+                        md: "16px",
+                        xs: "4px",
+                        gutter: "12px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-xs": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        mono: ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["20px", {lineHeight: "28px", fontWeight: "600"}],
+                        "body-xs": ["12px", {lineHeight: "18px", fontWeight: "400"}],
+                        "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}],
+                        "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}],
+                        "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700"}],
+                        "headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}],
+                        "headline-xl": ["24px", {lineHeight: "32px", fontWeight: "600"}],
+                        mono: ["13px", {lineHeight: "20px", fontWeight: "400"}]
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-background text-on-surface flex h-screen overflow-hidden font-body-md">
+<!-- Collapsible SideNavBar -->
+<aside class="fixed left-0 top-0 h-full bg-surface-container border-r border-border flex flex-col z-40 transition-all duration-300 cursor-pointer overflow-hidden" id="sidebar">
+<div class="p-md mb-xl flex items-center justify-between">
+<div class="flex flex-col logo-container">
+<h1 class="font-headline-md text-headline-md text-primary logo-text">AimForge</h1>
+<p class="font-label-caps text-label-caps text-on-surface-muted version-text">Pro Annotator</p>
+</div>
+<button class="p-1 hover:bg-surface-tertiary rounded transition-colors text-on-surface-muted hover:text-primary z-50" id="sidebar-toggle">
+<span class="material-symbols-outlined" id="toggle-icon">chevron_left</span>
+</button>
+</div>
+<nav class="flex-1 space-y-xs overflow-y-auto">
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0">brush</span>
+<span class="nav-label font-label-caps text-label-caps">标注画布</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0">neurology</span>
+<span class="nav-label font-label-caps text-label-caps">模型仓库</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-primary font-bold border-l-2 border-primary bg-surface-tertiary" href="#">
+<span class="material-symbols-outlined flex-shrink-0">video_library</span>
+<span class="nav-label font-label-caps text-label-caps">数据集管理</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0">model_training</span>
+<span class="nav-label font-label-caps text-label-caps">训练仪表盘</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0">precision_manufacturing</span>
+<span class="nav-label font-label-caps text-label-caps">实时测试</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-border p-xs space-y-xs">
+<a class="flex items-center gap-md px-[16px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0">settings</span>
+<span class="nav-label font-label-caps text-label-caps">设置中心</span>
+</a>
+<a class="flex items-center gap-md px-[16px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined flex-shrink-0">info</span>
+<span class="nav-label font-label-caps text-label-caps">关于 AimForge</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0 pl-[260px]" id="main-wrapper">
+<!-- TopAppBar Component -->
+<header class="flex-none h-10 bg-surface border-b border-border flex justify-between items-center px-md w-full z-10"><button class="flex items-center gap-xs px-sm py-1 mr-md hover:bg-surface-tertiary text-on-surface-muted hover:text-primary transition-colors rounded group border-r border-border pr-md h-full">
+    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+    <span class="text-body-xs font-medium">返回<br></span>
+</button>
+<div class="flex items-center gap-md">
+
+<div class="h-4 w-[1px] bg-border"></div>
+<div class="flex items-center bg-surface-tertiary border border-border px-sm py-[2px] rounded h-7">
+<span class="material-symbols-outlined text-[16px] text-on-surface-muted mr-xs">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-xs w-48 text-on-surface placeholder:text-on-surface-muted p-0" placeholder="通过 ID 或标签搜索..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-sm py-1 bg-surface-tertiary border border-border text-body-xs hover:border-primary-container transition-colors rounded">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span class="">最近优先</span>
+</button>
+
+</div>
+</header>
+<!-- Main Content (Fluid Canvas) -->
+<main class="flex-1 overflow-y-auto canvas-bg p-md relative">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-md" id="frame-grid">
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=0" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-enemy bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-enemy">Enemy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0821</span>
+                            <span class="text-body-xs text-on-surface-muted">14:22:01</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">98%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=1" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-item bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-item">Item</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0822</span>
+                            <span class="text-body-xs text-on-surface-muted">14:22:05</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">82%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=2" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-person bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-person">Player</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0823</span>
+                            <span class="text-body-xs text-on-surface-muted">14:22:12</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">94%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=3" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-enemy bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-enemy">Enemy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0824</span>
+                            <span class="text-body-xs text-on-surface-muted">14:22:18</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">99%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=4" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-radar bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-radar">Radar</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0825</span>
+                            <span class="text-body-xs text-on-surface-muted">14:23:01</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">76%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=5" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-enemy bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-enemy">Enemy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0826</span>
+                            <span class="text-body-xs text-on-surface-muted">14:23:10</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">89%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=6" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-item bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-item">Item</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0827</span>
+                            <span class="text-body-xs text-on-surface-muted">14:23:15</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">91%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=7" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-person bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-person">Player</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0828</span>
+                            <span class="text-body-xs text-on-surface-muted">14:23:45</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">88%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=8" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-enemy bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-enemy">Enemy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0829</span>
+                            <span class="text-body-xs text-on-surface-muted">14:24:02</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">95%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=9" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-item bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-item">Item</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0830</span>
+                            <span class="text-body-xs text-on-surface-muted">14:24:12</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">64%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=10" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-enemy bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-enemy">Enemy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0831</span>
+                            <span class="text-body-xs text-on-surface-muted">14:24:20</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">92%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=11" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-person bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-person">Player</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0832</span>
+                            <span class="text-body-xs text-on-surface-muted">14:24:35</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">87%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=12" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-item bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-item">Item</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0833</span>
+                            <span class="text-body-xs text-on-surface-muted">14:24:50</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">79%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=13" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-enemy bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-enemy">Enemy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0834</span>
+                            <span class="text-body-xs text-on-surface-muted">14:25:05</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">96%</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;q=80&amp;w=400&amp;index=14" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 border-annotation-radar bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white bg-annotation-radar">Radar</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">FRM_0835</span>
+                            <span class="text-body-xs text-on-surface-muted">14:25:15</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">81%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</main>
+<!-- Tool Action Bar -->
+<div class="flex-none h-12 bg-surface-container border-t border-border px-md flex items-center justify-between z-10">
+<div class="flex items-center gap-md">
+<span class="text-body-xs text-on-surface-muted font-mono"><span id="selected-count" class="">0</span> 个项目已选中</span>
+<div class="h-4 w-[1px] bg-border"></div>
+<button class="flex items-center gap-xs px-md py-sm bg-surface-tertiary hover:bg-surface-secondary border border-border text-body-xs rounded-lg transition-colors font-bold">
+<span class="material-symbols-outlined text-[18px]">add_a_photo</span>
+<span class="">保存当前帧</span>
+</button>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-sm bg-surface-tertiary hover:bg-surface-secondary border border-border text-body-xs rounded-lg transition-colors text-tertiary font-bold">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="">AI 自动标注选中项</span>
+</button>
+<button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary hover:bg-primary-container border border-primary text-body-xs rounded-lg transition-colors font-bold">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="">导出</span>
+</button>
+</div>
+</div>
+<!-- Footer Component -->
+<footer class="flex-none h-8 bg-surface-container-low border-t border-border flex justify-between items-center px-md z-50">
+<div class="flex items-center gap-lg">
+<div class="font-mono text-[11px] text-on-surface-muted flex items-center gap-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span> 系统: 144 FPS</span>
+<span class="">GPU: 62%</span>
+<span class="">显卡: 4.2GB</span>
+<span class="text-primary">模型: YOLOv8-Live</span>
+</div>
+</div>
+<div class="flex items-center gap-md font-mono text-[11px] text-on-surface-muted">
+<a class="hover:text-on-surface transition-colors" href="#">设置</a>
+<a class="hover:text-on-surface transition-colors" href="#">支持</a>
+<a class="hover:text-on-surface transition-colors" href="#">文档</a>
+<a class="hover:text-on-surface transition-colors" href="#">日志</a>
+<a class="hover:text-on-surface transition-colors" href="#">接口</a>
+</div>
+</footer>
+</div>
+<script>
+        // Sidebar Toggle Logic
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const mainWrapper = document.getElementById('main-wrapper');
+
+        let isCollapsed = false;
+
+        function toggleSidebar() {
+            isCollapsed = !isCollapsed;
+            if (isCollapsed) {
+                sidebar.classList.add('sidebar-collapsed');
+                mainWrapper.style.paddingLeft = '64px';
+                toggleIcon.textContent = 'chevron_right';
+            } else {
+                sidebar.classList.remove('sidebar-collapsed');
+                mainWrapper.style.paddingLeft = '260px';
+                toggleIcon.textContent = 'chevron_left';
+            }
+        }
+
+        sidebarToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSidebar();
+        });
+
+        sidebar.addEventListener('click', (e) => {
+            // Only toggle if sidebar is collapsed and we didn't click the toggle button specifically
+            if (isCollapsed && !e.target.closest('#sidebar-toggle')) {
+                toggleSidebar();
+            }
+        });
+
+        // Frame rendering logic
+        const renderFrames = () => {
+            const frames = [
+                { id: 'FRM_0821', time: '14:22:01', tag: 'Enemy', confidence: '98%', color: 'border-annotation-enemy' },
+                { id: 'FRM_0822', time: '14:22:05', tag: 'Item', confidence: '82%', color: 'border-annotation-item' },
+                { id: 'FRM_0823', time: '14:22:12', tag: 'Player', confidence: '94%', color: 'border-annotation-person' },
+                { id: 'FRM_0824', time: '14:22:18', tag: 'Enemy', confidence: '99%', color: 'border-annotation-enemy' },
+                { id: 'FRM_0825', time: '14:23:01', tag: 'Radar', confidence: '76%', color: 'border-annotation-radar' },
+                { id: 'FRM_0826', time: '14:23:10', tag: 'Enemy', confidence: '89%', color: 'border-annotation-enemy' },
+                { id: 'FRM_0827', time: '14:23:15', tag: 'Item', confidence: '91%', color: 'border-annotation-item' },
+                { id: 'FRM_0828', time: '14:23:45', tag: 'Player', confidence: '88%', color: 'border-annotation-person' },
+                { id: 'FRM_0829', time: '14:24:02', tag: 'Enemy', confidence: '95%', color: 'border-annotation-enemy' },
+                { id: 'FRM_0830', time: '14:24:12', tag: 'Item', confidence: '64%', color: 'border-annotation-item' },
+                { id: 'FRM_0831', time: '14:24:20', tag: 'Enemy', confidence: '92%', color: 'border-annotation-enemy' },
+                { id: 'FRM_0832', time: '14:24:35', tag: 'Player', confidence: '87%', color: 'border-annotation-person' },
+                { id: 'FRM_0833', time: '14:24:50', tag: 'Item', confidence: '79%', color: 'border-annotation-item' },
+                { id: 'FRM_0834', time: '14:25:05', tag: 'Enemy', confidence: '96%', color: 'border-annotation-enemy' },
+                { id: 'FRM_0835', time: '14:25:15', tag: 'Radar', confidence: '81%', color: 'border-annotation-radar' }
+            ];
+
+            const grid = document.getElementById('frame-grid');
+            grid.innerHTML = frames.map((f, i) => `
+                <div class="group relative bg-surface-container-high border border-border rounded overflow-hidden hover:border-primary-container transition-all cursor-pointer frame-card">
+                    <div class="absolute top-sm left-sm z-10">
+                        <input type="checkbox" class="w-4 h-4 rounded-sm border-border bg-surface text-primary focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer frame-checkbox">
+                    </div>
+                    <div class="aspect-video relative overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=400&index=${i}" 
+                             class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 p-lg pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute top-1/4 left-1/3 w-12 h-20 border-2 ${f.color} bg-opacity-15 bg-current">
+                                <span class="absolute -top-4 left-0 text-[8px] px-1 bg-opacity-90 font-mono text-white ${f.color.replace('border-', 'bg-')}">${f.tag}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-sm flex justify-between items-end border-t border-border bg-surface-container">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-mono text-primary text-[11px]">${f.id}</span>
+                            <span class="text-body-xs text-on-surface-muted">${f.time}</span>
+                        </div>
+                        <div class="px-xs py-[1px] rounded bg-surface-tertiary border border-border">
+                            <span class="font-mono text-[10px] text-tertiary">${f.confidence}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Selection Logic
+            const checkboxes = document.querySelectorAll('.frame-checkbox');
+            const selectedDisplay = document.getElementById('selected-count');
+            
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checkedCount = document.querySelectorAll('.frame-checkbox:checked').length;
+                    selectedDisplay.textContent = checkedCount;
+                    
+                    const card = cb.closest('.frame-card');
+                    if(cb.checked) {
+                        card.classList.add('border-primary');
+                        card.classList.add('bg-surface-tertiary');
+                    } else {
+                        card.classList.remove('border-primary');
+                        card.classList.remove('bg-surface-tertiary');
+                    }
+                });
+            });
+        };
+
+        renderFrames();
+    </script>
+
+
+
+
+
+
+</body></html>

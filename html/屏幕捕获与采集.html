@@ -1,0 +1,304 @@
+<!DOCTYPE html><html class="dark" lang="en" style="width: 1280px; height: 992px; overflow: hidden; position: relative;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AimForge | Capture &amp; Collect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            background-color: #131312;
+            color: #e5e2df;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3D3B39;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+    
+        :root {
+            --sidebar-width: 280px;
+        }
+        .sidebar-transition {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .collapsed {
+            --sidebar-width: 64px;
+        }
+        .collapsed .sidebar-label {
+            opacity: 0;
+            pointer-events: none;
+            width: 0;
+        }
+        .sidebar-label {
+            transition: opacity 0.2s ease;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary": "#00382e", "surface-tertiary": "#363432", primary: "#ffb59e", "on-primary-fixed-variant": "#7a2f15", "secondary-fixed-dim": "#b9c7df", "on-secondary-fixed-variant": "#3a485b", "annotation-person": "#4A90D9", "surface-tint": "#ffb59e", surface: "#131312", "annotation-enemy": "#E53935", "on-surface": "#e5e2df", "surface-bright": "#393937", "inverse-on-surface": "#31302e", "tertiary-container": "#16a48d", "on-primary-fixed": "#390b00", "inverse-primary": "#99462a", "secondary-container": "#3c4a5e", "primary-fixed-dim": "#ffb59e", "surface-container-highest": "#353533", "secondary-fixed": "#d5e3fc", secondary: "#b9c7df", "primary-fixed": "#ffdbd0", "on-secondary-fixed": "#0d1c2e", "primary-container": "#d97757", "outline-variant": "#55433d", outline: "#a38c85", "surface-container-low": "#1c1c1a", "on-background": "#e5e2df", "on-secondary-container": "#abb9d1", error: "#ffb4ab", "tertiary-fixed": "#80f7dc", "inverse-surface": "#e5e2df", "surface-dim": "#131312", "surface-container-lowest": "#0e0e0d", "on-primary-container": "#541400", "surface-container-high": "#2a2a28", "on-surface-variant": "#dbc1b9", "tertiary-fixed-dim": "#61dac1", "surface-secondary": "#30302E", "on-tertiary-container": "#003129", "on-tertiary-fixed": "#00201a", "on-error-container": "#ffdad6", "on-secondary": "#233144", "on-primary": "#5c1902", "on-error": "#690005", "annotation-item": "#FFC107", "surface-variant": "#353533", tertiary: "#61dac1", border: "#3D3B39", background: "#131312", "error-container": "#93000a", "surface-container": "#20201e", "on-surface-muted": "#A39E9A", "annotation-radar": "#4CAF50", "on-tertiary-fixed-variant": "#005144"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {lg: "24px", gutter: "12px", xs: "4px", xl: "32px", unit: "4px", "panel-width": "280px", md: "16px", sm: "8px"}, fontFamily: {"headline-lg": ["Hanken Grotesk"], "label-caps": ["Inter"], "headline-md": ["Hanken Grotesk"], mono: ["JetBrains Mono"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-xl": ["Hanken Grotesk"], "body-xs": ["Inter"], headline: ["Hanken Grotesk"], display: ["Hanken Grotesk"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"headline-lg": ["20px", {lineHeight: "28px", fontWeight: "600"}], "label-caps": ["11px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700"}], "headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}], mono: ["13px", {lineHeight: "20px", fontWeight: "400"}], "body-sm": ["14px", {lineHeight: "22px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "26px", fontWeight: "400"}], "headline-xl": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-xs": ["12px", {lineHeight: "18px", fontWeight: "400"}]}}}};</script>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+<!-- Shared SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen flex flex-col z-40 bg-surface-container-low border-r border-border sidebar-transition cursor-pointer" id="sidebar" onclick="if(this.classList.contains('collapsed') &amp;&amp; !event.target.closest('#sidebar-toggle')) this.classList.remove('collapsed')" style="width: var(--sidebar-width);">
+<div class="p-lg flex items-center justify-between overflow-hidden">
+<div class="flex flex-col gap-sm sidebar-label min-w-[180px]">
+<div class="text-headline-md font-bold text-primary tracking-tight">AimForge</div>
+<div class="text-body-sm text-on-surface-muted">v2.4.0-pro</div>
+</div>
+<button class="p-xs rounded hover:bg-surface-tertiary transition-colors text-on-surface-muted" id="sidebar-toggle" onclick="event.stopPropagation(); document.getElementById('sidebar').classList.toggle('collapsed')">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+<div class="mt-md flex flex-col grow overflow-x-hidden">
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">brush</span>
+<span class="text-label-caps uppercase sidebar-label">画布</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-label-caps uppercase sidebar-label">模型</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-primary border-l-2 border-primary bg-surface-tertiary whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">photo_library</span>
+<span class="text-label-caps uppercase sidebar-label">捕获</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">model_training</span>
+<span class="text-label-caps uppercase sidebar-label">训练</span>
+</a>
+<a class="flex items-center gap-md px-[20px] py-sm text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-label-caps uppercase sidebar-label">测试</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col p-md gap-xs overflow-hidden">
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-muted hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-caps uppercase sidebar-label">设置</span>
+</a>
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-muted hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-caps uppercase sidebar-label">关于</span>
+</a>
+</div>
+</nav>
+<!-- Top AppBar (Relative to SideNav) -->
+<header class="flex items-center justify-between px-md h-10 border-b border-border bg-surface-container-high fixed top-0 left-0 z-30 sidebar-transition" style="margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width));">
+<div class="flex items-center gap-md">
+<span class="text-label-caps font-label-caps text-on-surface-muted">MODULE /</span>
+<span class="text-label-caps font-label-caps text-on-surface">CAPTURE &amp; COLLECT</span>
+</div>
+<div class="flex items-center gap-md">
+
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-on-surface-muted cursor-pointer hover:text-on-surface transition-colors" data-icon="notifications">notifications</span>
+
+
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-10 mb-8 flex flex-1 overflow-hidden sidebar-transition" style="margin-left: var(--sidebar-width);">
+<!-- Left Section: Controls & Preview -->
+<div class="flex-1 flex flex-col p-md border-r border-border gap-md bg-surface">
+<!-- Top Controls Row -->
+<section class="flex items-center justify-between bg-surface-container border border-border p-sm rounded-lg">
+<div class="flex items-center gap-lg">
+<!-- Window Selector -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps font-label-caps text-on-surface-muted text-[9px]">SOURCE PROCESS</label>
+<select class="bg-surface-tertiary border border-border text-on-surface text-body-sm px-sm py-xs rounded outline-none focus:border-primary">
+<option>CS2.exe</option>
+<option>Valorant.exe</option>
+<option>Apex.exe</option>
+<option>Desktop Capture</option>
+</select>
+</div>
+<!-- FPS Selector -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps font-label-caps text-on-surface-muted text-[9px]">CAPTURE RATE</label>
+<div class="flex border border-border rounded overflow-hidden">
+<button class="px-sm py-xs text-body-xs bg-surface-tertiary text-on-surface hover:bg-surface-bright transition-colors border-r border-border">1</button>
+<button class="px-sm py-xs text-body-xs bg-surface-tertiary text-on-surface hover:bg-surface-bright transition-colors border-r border-border">30</button>
+<button class="px-sm py-xs text-body-xs bg-primary text-on-primary font-bold">60</button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex flex-col items-end mr-md">
+<span class="text-body-xs text-on-surface-muted">Status: <span class="text-tertiary">Ready</span></span>
+<span class="text-mono text-[10px]">latency: 4.2ms</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-xl py-sm rounded-lg font-headline-md flex items-center gap-sm hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary-container/20" id="toggleCapture">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+                        START CAPTURE
+                    </button>
+</div>
+</section>
+<!-- Center Preview Area -->
+<section class="flex-1 relative bg-surface-container-lowest rounded-lg border border-border overflow-hidden group">
+<!-- Live Preview Canvas Frame -->
+<div class="absolute inset-0 flex items-center justify-center p-sm">
+<div class="relative w-full h-full border border-border/50 rounded overflow-hidden bg-black flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-80" data-alt="A first-person perspective gameplay screenshot from a competitive tactical shooter like Counter-Strike 2. The scene shows a high-contrast industrial warehouse setting with metallic crates and sharp shadows. A subtle crosshair is centered on the screen, and the lighting is gritty and realistic, matching a professional dark-themed UI with terracotta and charcoal tones. The image is crisp, representing a high-performance data capture feed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvDScRlfZtQh3a0-k3BDgX3TcOWj8vecHfvtsguoY2Bxs8K7Rputvfde_B74O6PlkylCuYmmh5uqrWsukbj3NSmU3KhxeAmC1LNUvWgKgUVo_5M9Kvwjz73XE-orU1jc6fgrSPGhPqECCEvKrbipzF-bbDLUMRaGDFWw0VQ9jdA2d60oBEhzNJ29x8eg8qWuK-1-zA-CezuPgQ3x5XZWGM8mXVYrByeR6X7B5rSNuTpljo5gIcxwHZpi0xawDdLVqeLGcT6_-hI7qh" style="opacity: 0.6;">
+<!-- Tech Overlay -->
+<div class="absolute inset-0 pointer-events-none border-[1px] border-primary/20">
+<div class="absolute top-4 left-4 flex flex-col gap-xs">
+<div class="bg-surface-tertiary/80 backdrop-blur-sm px-sm py-xs border border-border rounded text-mono text-body-xs">
+<span class="text-primary">● REC</span> 00:04:12:09
+                                </div>
+<div class="bg-surface-tertiary/80 backdrop-blur-sm px-sm py-xs border border-border rounded text-mono text-body-xs">
+                                    RES: 1920 x 1080
+                                </div>
+</div>
+<div class="absolute bottom-4 right-4 bg-surface-tertiary/80 backdrop-blur-sm px-sm py-xs border border-border rounded text-mono text-body-xs text-on-surface-muted">
+                                YOLOv8-AimBot-v2 Live Tracking...
+                            </div>
+</div>
+</div>
+</div>
+<!-- Big Action Button (Overlay Bottom) -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
+<button class="group flex items-center gap-md bg-surface-tertiary/90 backdrop-blur-md border border-primary text-primary px-xl py-lg rounded-full hover:bg-primary hover:text-on-primary transition-all duration-300 shadow-2xl" onclick="window.location.href='{{DATA:SCREEN:SCREEN_5}}'"><span class="material-symbols-outlined scale-150">save</span><span class="font-headline-lg uppercase tracking-widest">䄓儲到数据集</span></button>
+</div>
+</section>
+</div>
+<!-- Right Sidebar: Captured Frames Queue -->
+<aside class="w-panel-width bg-surface-container-low flex flex-col">
+<div class="h-10 border-b border-border flex items-center px-md justify-between bg-surface-container">
+<span class="text-label-caps font-label-caps text-on-surface">已捕获队列</span>
+<span class="text-mono text-[10px] bg-surface-tertiary px-xs rounded">12 FRAMES</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-sm flex flex-col gap-sm">
+<!-- Captured Card 1 -->
+<div class="bg-surface-container-high border border-border rounded-lg overflow-hidden flex flex-col group">
+<div class="relative aspect-video bg-black">
+<img class="w-full h-full object-cover" data-alt="A cinematic capture of an eSports arena focus, showing a blurred game screen with vibrant neon team identifiers. The scene is dark, moody, and professional, reflecting the high-stakes atmosphere of data collection for AI model training. The lighting is dominated by deep blues and warm oranges, consistent with the terracotta accent palette of the AimForge application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDKHhh_tQnYuATP1stB6m_yPvwuym02UuEwWhyXuwFKcH4NtXUjqAQ8Ee3u4WSJbg8vppFQ2Unv29S3-5-GCXGx0vbDEmhZ3pnbm-G_-xd3hR7rQiWOACCmLryvEeRNc4kudLurkICd7MluZHec7ddLG4XcfytmkbxG7j1d5S_HEt_usiFrvMT95N-PSmJyU-_h5lmPigZjdwIQRi-ZM411nXqFKraZvBp7aBrd-chk1QMRmQJQgugjF3WZ5IRXnkS9CAmWU1H6K4Q">
+<div class="absolute top-1 right-1 bg-black/60 px-xs py-[2px] rounded text-mono text-[9px]">14:22:01</div>
+</div>
+<div class="p-xs flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-on-surface-muted font-mono">FRM_0021_A</span>
+<span class="material-symbols-outlined text-body-xs text-on-surface-muted cursor-pointer hover:text-error" data-icon="delete">delete</span>
+</div>
+<button class="w-full bg-surface-tertiary text-on-surface text-label-caps font-label-caps py-sm rounded hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="brush">brush</span>
+                            LABEL NOW
+                        </button>
+</div>
+</div>
+<!-- Captured Card 2 -->
+<div class="bg-surface-container-high border border-border rounded-lg overflow-hidden flex flex-col group">
+<div class="relative aspect-video bg-black">
+<img class="w-full h-full object-cover" data-alt="A close-up action sequence from a tactical gaming environment featuring architectural details of a training course. Sharp edges, concrete textures, and precise lighting create a technical feel. The color palette is muted with charcoal and iron tones, providing a perfect backdrop for the terracotta labeling tools. High-performance aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAbeiYwu3PqMzTs5D4wgpqC272Valy8oC7acfJHU0N4EqmOiuCC14BA5-bsmFNdHmWgz-lstyfkxfVSp7Zu6kSFp6fLtRM_XD-MjCBLOIRaRQW7PPu5QrCTO5FiuF4bvRn5xKAguThdgzYsK146uxFw1IwE-MsMMhDC02xNq6zvOjD6iq8FP-vqNfwEb3Y60KkVC3bVK_m69PwVACbN05iib92K_DZKBTmRVX8VWJsMeJdhZivouO7i2dZRFjOXN7hiaFDD6-TICng">
+<div class="absolute top-1 right-1 bg-black/60 px-xs py-[2px] rounded text-mono text-[9px]">14:22:15</div>
+</div>
+<div class="p-xs flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-on-surface-muted font-mono">FRM_0022_A</span>
+<span class="material-symbols-outlined text-body-xs text-on-surface-muted cursor-pointer hover:text-error" data-icon="delete">delete</span>
+</div>
+<button class="w-full bg-surface-tertiary text-on-surface text-label-caps font-label-caps py-sm rounded hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="brush">brush</span>
+                            LABEL NOW
+                        </button>
+</div>
+</div>
+<!-- Captured Card 3 -->
+<div class="bg-surface-container-high border border-border rounded-lg overflow-hidden flex flex-col group opacity-60">
+<div class="relative aspect-video bg-black flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="image">image</span>
+<div class="absolute top-1 right-1 bg-black/60 px-xs py-[2px] rounded text-mono text-[9px]">14:22:45</div>
+</div>
+<div class="p-xs flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-on-surface-muted font-mono">FRM_0023_A</span>
+<span class="material-symbols-outlined text-body-xs text-on-surface-muted" data-icon="lock_clock">lock_clock</span>
+</div>
+<div class="h-6 bg-surface-tertiary/20 rounded"></div>
+</div>
+</div>
+</div>
+<!-- Bottom of Queue Actions -->
+<div class="p-md border-t border-border bg-surface-container flex flex-col gap-sm">
+<button class="w-full border border-border text-on-surface-muted text-label-caps font-label-caps py-sm rounded hover:bg-surface-tertiary transition-colors">
+                    CLEAR QUEUE
+                </button>
+<button class="w-full bg-secondary-container text-on-secondary-container text-label-caps font-label-caps py-sm rounded hover:opacity-90">
+                    EXPORT ALL (.ZIP)
+                </button>
+</div>
+</aside>
+</main>
+<!-- Shared Footer (Status Bar) -->
+<footer class="h-8 w-full border-t border-border fixed bottom-0 z-50 flex items-center justify-between px-md bg-surface-container-lowest pr-[280px] sidebar-transition" style="margin-left: var(--sidebar-width);">
+<div class="flex items-center gap-lg">
+<span class="text-mono text-[11px] text-tertiary">FPS: 144</span>
+<span class="text-mono text-[11px] text-on-surface-muted">GPU: 42%</span>
+<span class="text-mono text-[11px] text-on-surface-muted">RTX 4090</span>
+<span class="text-mono text-[11px] text-on-surface-muted">MEM: 12.4GB / 24GB</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-mono text-[11px] text-tertiary uppercase">Network Optimized</span>
+</div>
+<div class="flex gap-md">
+<a class="text-mono text-[11px] text-on-surface-muted hover:text-on-surface transition-colors" href="#">System Logs</a>
+<a class="text-mono text-[11px] text-on-surface-muted hover:text-on-surface transition-colors" href="#">Documentation</a>
+</div>
+</div>
+</footer>
+<script>
+        const toggleBtn = document.getElementById('toggleCapture');
+        let isCapturing = false;
+
+        toggleBtn.addEventListener('click', () => {
+            isCapturing = !isCapturing;
+            if (isCapturing) {
+                toggleBtn.innerHTML = `
+                    <span class="material-symbols-outlined" data-icon="stop_circle">stop_circle</span>
+                    STOP CAPTURE
+                `;
+                toggleBtn.classList.remove('bg-primary-container');
+                toggleBtn.classList.add('bg-error-container');
+                toggleBtn.classList.add('text-on-error-container');
+            } else {
+                toggleBtn.innerHTML = `
+                    <span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+                    START CAPTURE
+                `;
+                toggleBtn.classList.add('bg-primary-container');
+                toggleBtn.classList.remove('bg-error-container');
+                toggleBtn.classList.remove('text-on-error-container');
+            }
+        });
+
+        // Add some atmospheric flicker to the preview image for realism
+        const previewImg = document.querySelector('img[data-alt*="gameplay screenshot"]');
+        if (previewImg) {
+            setInterval(() => {
+                if (isCapturing) {
+                    previewImg.style.opacity = (Math.random() * 0.05 + 0.8).toString();
+                } else {
+                    previewImg.style.opacity = "0.6";
+                }
+            }, 150);
+        }
+    </script>
+
+
+
+
+</body></html>

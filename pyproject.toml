@@ -1,0 +1,51 @@
+[project]
+name = "aimforge"
+version = "0.1.0"
+description = "游戏AI标注训练工具"
+authors = [{name = "AimForge Team"}]
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.5.0",
+    "python-dotenv>=1.0.0",
+    "sqlalchemy>=2.0.0",
+    "pyyaml>=6.0.0",
+    "numpy>=1.26.0",
+    "opencv-python>=4.9.0",
+    "pillow>=10.2.0",
+    "windows-capture>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.1.0",
+    "ruff>=0.2.0",
+]
+training = [
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "ultralytics>=8.1.0",
+]
+inference = [
+    "tensorrt>=10.0.0",
+    "pycuda>=2024.1.0",
+]
+llm = [
+    "llama-cpp-python>=0.2.0",
+    "openai>=1.12.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]

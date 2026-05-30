@@ -1,0 +1,19 @@
+[project]
+name = "aimforge-capture"
+version = "0.1.0"
+description = "AimForge Screen Capture C++ Module"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "numpy>=1.26.0",
+]

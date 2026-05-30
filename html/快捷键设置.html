@@ -1,0 +1,276 @@
+<!DOCTYPE html><html class="dark" lang="zh-CN" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AimForge - 快捷键设置</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353533;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #55433d;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#16a48d", "on-tertiary-fixed-variant": "#005144", "on-error": "#690005", "on-tertiary": "#00382e", "on-primary-fixed-variant": "#7a2f15", "on-tertiary-container": "#003129", "on-background": "#e5e2df", "tertiary-fixed": "#80f7dc", "on-secondary-container": "#abb9d1", "secondary-fixed": "#d5e3fc", "on-secondary-fixed": "#0d1c2e", "surface-bright": "#393937", "on-primary-fixed": "#390b00", "surface-variant": "#353533", "secondary-container": "#3c4a5e", "on-error-container": "#ffdad6", "secondary-fixed-dim": "#b9c7df", "background": "#131312", "surface-dim": "#131312", "error": "#ffb4ab", "error-container": "#93000a", "outline-variant": "#55433d", "primary-fixed": "#ffdbd0", "surface-container-lowest": "#0e0e0d", "surface-container-high": "#2a2a28", "on-secondary-fixed-variant": "#3a485b", "on-tertiary-fixed": "#00201a", "inverse-surface": "#e5e2df", "surface-container": "#20201e", "primary-fixed-dim": "#ffb59e", "inverse-on-surface": "#31302e", "surface-container-highest": "#353533", "on-primary-container": "#541400", "tertiary": "#61dac1", "primary": "#ffb59e", "surface": "#131312", "secondary": "#b9c7df", "primary-container": "#d97757", "on-surface-variant": "#dbc1b9", "surface-tint": "#ffb59e", "tertiary-fixed-dim": "#61dac1", "inverse-primary": "#99462a", "on-secondary": "#233144", "outline": "#a38c85", "on-surface": "#e5e2df", "on-primary": "#5c1902", "surface-container-low": "#1c1c1a"
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    spacing: { "xl": "32px", "panel-width": "280px", "md": "16px", "sm": "8px", "lg": "24px", "unit": "4px", "gutter": "12px", "xs": "4px" },
+                    fontFamily: { "headline-xl": ["Hanken Grotesk"], "body-md": ["Inter"], "label-caps": ["Inter"], "body-xs": ["Inter"], "headline-md": ["Hanken Grotesk"], "mono": ["JetBrains Mono"], "body-sm": ["Inter"], "headline-lg": ["Hanken Grotesk"] },
+                    fontSize: {
+                        "headline-xl": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+                        "label-caps": ["11px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700" }],
+                        "body-xs": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+                        "headline-md": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+                        "mono": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+                        "body-sm": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+                        "headline-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden flex flex-col font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+
+<div class="flex flex-1 overflow-hidden relative">
+<!-- SideNavBar (App Level) -->
+
+<!-- Main Content Area (Settings Module) -->
+<main class="flex-1 flex bg-background overflow-hidden relative">
+<!-- Settings Inner Sidebar -->
+<aside class="w-[220px] bg-surface-container border-r border-surface-variant flex flex-col py-md shrink-0 h-full overflow-y-auto">
+<div class="px-lg pb-md mb-sm border-b border-surface-variant">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">设置中心</h2>
+</div>
+<ul class="flex flex-col px-sm gap-xs mt-sm">
+<li class="">
+<button class="w-full flex items-center gap-md px-md py-sm rounded text-left font-body-sm text-body-sm text-on-surface-muted hover:bg-surface-highest hover:text-on-surface transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+                            常规
+                        </button>
+</li>
+<li class="">
+<button class="w-full flex items-center gap-md px-md py-sm rounded text-left font-body-sm text-body-sm text-on-surface-muted hover:bg-surface-highest hover:text-on-surface transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">movie</span>
+                            视频
+                        </button>
+</li>
+<li class="">
+<button class="w-full flex items-center gap-md px-md py-sm rounded text-left font-body-sm text-body-sm text-on-surface-muted hover:bg-surface-highest hover:text-on-surface transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+                            推理
+                        </button>
+</li>
+<li class="">
+<button class="w-full flex items-center gap-md px-md py-sm rounded text-left font-body-sm text-body-sm text-on-surface-muted hover:bg-surface-highest hover:text-on-surface transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+                            大模型
+                        </button>
+</li>
+<li class="">
+<button class="w-full flex items-center gap-md px-md py-sm rounded text-left font-body-sm text-body-sm text-primary bg-surface-highest border-l-2 border-primary transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">keyboard</span>
+                            快捷键
+                        </button>
+</li>
+<li class="mt-md pt-md border-t border-surface-variant">
+<button class="w-full flex items-center gap-md px-md py-sm rounded text-left font-body-sm text-body-sm text-on-surface-muted hover:bg-surface-highest hover:text-on-surface transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">info</span>
+                            关于
+                        </button>
+</li>
+</ul>
+</aside>
+<!-- Settings Content Canvas -->
+<section class="flex-1 flex flex-col h-full bg-surface-dim overflow-hidden">
+<div class="flex-1 overflow-y-auto p-xl scroll-smooth">
+<div class="max-w-4xl mx-auto space-y-xl pb-xl">
+<header class="mb-lg">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight mb-xs">快捷键配置</h1>
+<p class="font-body-sm text-body-sm text-on-surface-muted">自定义键盘快捷键以优化您的标注工作流。点击按键框即可录制新的组合键。</p>
+</header>
+<!-- Group: Capture Shortcuts -->
+<div class="bg-surface-container rounded-lg border border-surface-variant overflow-hidden">
+<div class="bg-surface px-lg py-sm border-b border-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">videocam</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">捕获控制</h3>
+</div>
+<div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-lg">
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">开始/停止录制</div>
+<button class="bg-surface-highest border border-outline-variant rounded px-md py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[60px] text-center">F5</button>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">保存关键帧</div>
+<button class="bg-surface-highest border border-outline-variant rounded px-md py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[60px] text-center">F7</button>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">切换帧率 (1/30/60)</div>
+<div class="flex gap-xs">
+<button class="bg-surface-highest border border-outline-variant rounded px-sm py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[32px] text-center">1</button>
+<button class="bg-surface-highest border border-outline-variant rounded px-sm py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[32px] text-center">3</button>
+<button class="bg-surface-highest border border-outline-variant rounded px-sm py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[32px] text-center">6</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Annotation Tools -->
+<div class="bg-surface-container rounded-lg border border-surface-variant overflow-hidden">
+<div class="bg-surface px-lg py-sm border-b border-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">draw</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">标注工具</h3>
+</div>
+<div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-lg">
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">选择</div>
+<button class="bg-surface-highest border border-outline-variant rounded px-md py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[60px] text-center">V</button>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">矩形</div>
+<button class="bg-surface-highest border border-outline-variant rounded px-md py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[60px] text-center">R</button>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">圆形</div>
+<button class="bg-surface-highest border border-outline-variant rounded px-md py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[60px] text-center">C</button>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">多边形</div>
+<button class="bg-surface-highest border border-outline-variant rounded px-md py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[60px] text-center">P</button>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">删除</div>
+<button class="bg-surface-highest border border-outline-variant rounded px-md py-xs font-mono text-mono text-on-surface hover:border-primary hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary min-w-[60px] text-center">Del</button>
+</div>
+</div>
+</div>
+<!-- Group: Canvas Controls -->
+<div class="bg-surface-container rounded-lg border border-surface-variant overflow-hidden">
+<div class="bg-surface px-lg py-sm border-b border-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">zoom_in</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">画布视图</h3>
+</div>
+<div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-lg">
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">放大</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Ctrl</kbd>
+<span class="text-on-surface-muted">+</span>
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">+</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">缩小</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Ctrl</kbd>
+<span class="text-on-surface-muted">+</span>
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">-</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">重置缩放</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Ctrl</kbd>
+<span class="text-on-surface-muted">+</span>
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">0</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">平移模式</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Space</kbd>
+<span class="text-on-surface-muted">+</span>
+<span class="font-body-sm text-on-surface-muted text-[12px] italic">Drag</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: System -->
+<div class="bg-surface-container rounded-lg border border-surface-variant overflow-hidden mb-xl">
+<div class="bg-surface px-lg py-sm border-b border-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">laptop_windows</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">系统控制</h3>
+</div>
+<div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-lg">
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">保存</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Ctrl</kbd>
+<span class="text-on-surface-muted">+</span>
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">S</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">撤销</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Ctrl</kbd>
+<span class="text-on-surface-muted">+</span>
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Z</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">重做</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Ctrl</kbd>
+<span class="text-on-surface-muted">+</span>
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Y</kbd>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<div class="font-body-sm text-body-sm text-on-surface">全局设置</div>
+<div class="flex items-center gap-xs">
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">Ctrl</kbd>
+<span class="text-on-surface-muted">+</span>
+<kbd class="bg-surface-highest border border-outline-variant rounded px-sm py-[2px] font-mono text-mono text-on-surface">,</kbd>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="bg-surface border-t border-surface-variant p-md flex items-center justify-end gap-md shrink-0 z-10 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<button class="px-lg py-sm rounded-md font-headline-md text-headline-md text-on-surface-muted hover:bg-surface-tertiary hover:text-on-surface transition-colors duration-200">
+                        恢复默认
+                    </button>
+<button class="px-lg py-sm rounded-md font-headline-md text-headline-md bg-[#D97757] text-white hover:bg-primary hover:text-on-primary-container transition-colors duration-200 shadow-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        保存设置
+                    </button>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low text-tertiary dark:text-tertiary font-mono text-mono docked full-width bottom-0 h-8 border-t border-border dark:border-border flat no shadows cursor-default fixed bottom-0 left-0 w-full z-50 flex justify-between items-center px-md shrink-0">
+<div class="">System: 144 FPS | GPU: 62% | MEM: 4.2GB | Model: YOLOv8-Live</div>
+<div class="flex gap-lg">
+<a class="text-on-surface-muted hover:text-on-surface transition-colors" href="#">Docs</a>
+<a class="text-on-surface-muted hover:text-on-surface transition-colors" href="#">Logs</a>
+<a class="text-on-surface-muted hover:text-on-surface transition-colors" href="#">API</a>
+</div>
+</footer>
+
+
+</body></html>

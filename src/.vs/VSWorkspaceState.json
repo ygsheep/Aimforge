@@ -1,0 +1,13 @@
+{
+  "OutputFoldersPerTargetSystem": {
+    "Local Machine": [
+      "build\\Debug",
+      "out\\install\\Debug"
+    ]
+  },
+  "ExpandedNodes": [
+    ""
+  ],
+  "SelectedNode": "\\D:\\develop\\Workspace\\AimForge\\src\\CMakeLists.txt",
+  "PreviewInSolutionExplorer": false
+}
